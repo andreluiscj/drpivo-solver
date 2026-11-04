@@ -1,0 +1,1 @@
+{"order": 7, "name": "Problema ilimitado", "type": "max", "c": [1, 1], "A": [[1, -1]], "ops": ["<="], "b": [2], "note": "Nenhuma razão positiva no teste da razão mínima: Z cresce sem limite.", "aba": "quadros", "observar": "No teste da razão mínima nenhuma linha é elegível, então Z cresce sem limite."}

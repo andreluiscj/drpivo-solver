@@ -1,0 +1,1 @@
+{"order": 2, "name": "Wyndor Glass Co. (Max, só ≤)", "type": "max", "c": [3, 5], "A": [[1, 0], [0, 2], [3, 2]], "ops": ["<=", "<=", "<="], "b": [4, 12, 18], "note": "Lucro de dois produtos limitado pela capacidade de três fábricas.", "aba": "quadros", "observar": "O Simplex termina em 2 iterações. Acompanhe, em cada quadro, a variável que entra, a que sai e o pivô."}

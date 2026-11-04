@@ -1,0 +1,9 @@
+{
+  "files.encoding": "utf8",
+  "files.eol": "\n",
+  "editor.tabSize": 2,
+  "liveServer.settings.root": "/src",
+  "files.exclude": {
+    "**/__pycache__": true
+  }
+}

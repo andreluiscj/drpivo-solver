@@ -1,0 +1,20 @@
+# arquivos gerados pelos testes (podem ser recriados)
+__pycache__/
+node_modules/
+
+# temporários do Office e do Windows
+~$*
+Thumbs.db
+desktop.ini
+
+/vendor/
+.php-cs-fixer.cache
+.phpunit.cache/
+composer.phar
+legacy/testes/probs.json
+legacy/testes/res.json
+legacy/testes/hard.json
+legacy/testes/hard_res.json
+legacy/testes/fails.json
+.phpunit.result.cache
+.servidor.log

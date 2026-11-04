@@ -1,0 +1,1 @@
+{"order": 5, "name": "Dieta (Min, só ≥)", "type": "min", "c": [2, 3], "A": [[1, 2], [3, 1]], "ops": [">=", ">="], "b": [8, 9], "note": "Minimiza o custo atendendo a dois requisitos mínimos de nutrientes. A região viável é ilimitada.", "aba": "grafico", "observar": "Minimização com restrições ≥: a região viável é ilimitada, mas o mínimo existe. Veja o dual na última aba."}

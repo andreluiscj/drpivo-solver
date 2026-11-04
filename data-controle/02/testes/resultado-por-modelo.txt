@@ -1,0 +1,9 @@
+PASSOU  radioterapia: Situação Ótima 3 iteração(ões) do Simplex Solução ótima (contínua) Z* = 5,25 x1 = 7,5 x2 = 4,5 Ótima inteira (Branch and Bound) Z = 5,3 (7; 5) Inteira por arredondamento Mais próximo: (8; 5) inviável Melhor piso/teto viável: (7; 5), Z = 5,3 Dual W* = 5,25 Igual a Z*: a dualidade forte se confirma.
+PASSOU  wyndor: Situação Ótima 2 iteração(ões) do Simplex Solução ótima (contínua) Z* = 36 x1 = 2 x2 = 6 Ótima inteira (Branch and Bound) Z = 36 (2; 6) Inteira por arredondamento Mais próximo: (2; 6) viável Melhor piso/teto viável: (2; 6), Z = 36 Dual W* = 36 Igual a Z*: a dualidade forte se confirma.
+PASSOU  multiplas: Situação Ótima 1 iteração(ões) do Simplex Solução ótima (contínua) Z* = 10 x1 = 0 x2 = 2,5 Ótima inteira (Branch and Bound) Z = 10 (1; 2) Inteira por arredondamento Mais próximo: (0; 3) inviável Melhor piso/teto viável: (0; 2), Z = 8 Dual W* = 10 Igual a Z*: a dualidade forte se confirma.
+PASSOU  inteira: Situação Ótima 2 iteração(ões) do Simplex Solução ótima (contínua) Z* = 41,25 x1 = 2,25 x2 = 3,75 Ótima inteira (Branch and Bound) Z = 40 (0; 5) Inteira por arredondamento Mais próximo: (2; 4) inviável Melhor piso/teto viável: (3; 3), Z = 39 Dual W* = 41,25 Igual a Z*: a dualidade forte se confirma.
+PASSOU  dieta: Situação Ótima 2 iteração(ões) do Simplex Solução ótima (contínua) Z* = 13 x1 = 2 x2 = 3 Ótima inteira (Branch and Bound) Z = 13 (2; 3) Inteira por arredondamento Mais próximo: (2; 3) viável Melhor piso/teto viável: (2; 3), Z = 13 Dual W* = 13 Igual a Z*: a dualidade forte se confirma.
+PASSOU  inviavel: Situação Inviável 1 iteração(ões) do Simplex
+PASSOU  ilimitado: Situação Ilimitada 1 iteração(ões) do Simplex
+
+Erros no console do navegador: 0

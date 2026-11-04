@@ -1,0 +1,1 @@
+{"order": 6, "name": "Problema inviável", "type": "max", "c": [1, 1], "A": [[1, 1], [1, 1]], "ops": ["<=", ">="], "b": [2, 5], "note": "As restrições se contradizem: a variável artificial não sai da base.", "aba": "quadros", "observar": "A variável artificial continua na base no último quadro. É o sinal de que o modelo é inviável."}

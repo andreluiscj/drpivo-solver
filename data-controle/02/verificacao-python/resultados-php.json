@@ -1,0 +1,1369 @@
+{
+    "radioterapia": {
+        "nome": "Radioterapia (Hillier e Lieberman)",
+        "status": "optimal",
+        "z": 5.25,
+        "x": [
+            7.5,
+            4.5
+        ],
+        "iteracoes": 4,
+        "alternativas": 0,
+        "inteiro_z": 5.3,
+        "inteiro_x": [
+            7,
+            5
+        ],
+        "nos_branch_and_bound": 3,
+        "dual_status": "optimal",
+        "dual_z": 5.25,
+        "precos_sombra": [
+            -0.5,
+            1.1,
+            0
+        ],
+        "arredondamento_viavel": true,
+        "colunas": [
+            "x1",
+            "x2",
+            "s1",
+            "e3",
+            "a2",
+            "a3"
+        ],
+        "linhas_invertidas": [],
+        "quadros": [
+            {
+                "base": [
+                    "s1",
+                    "a2",
+                    "a3"
+                ],
+                "ld": [
+                    2.7,
+                    6,
+                    6
+                ],
+                "linha_z": [
+                    0.4,
+                    0.5,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "linha_z_m": [
+                    -1.1,
+                    -0.9,
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                "z": 0,
+                "z_m": -12,
+                "entra": "x1",
+                "sai": "s1",
+                "pivo": 0.3,
+                "razoes": [
+                    9.000000000000002,
+                    12,
+                    10
+                ]
+            },
+            {
+                "base": [
+                    "x1",
+                    "a2",
+                    "a3"
+                ],
+                "ld": [
+                    9.000000000000002,
+                    1.4999999999999991,
+                    0.5999999999999988
+                ],
+                "linha_z": [
+                    0,
+                    0.36666666666666664,
+                    -1.3333333333333335,
+                    0,
+                    0,
+                    0
+                ],
+                "linha_z_m": [
+                    0,
+                    -0.5333333333333332,
+                    3.666666666666667,
+                    1,
+                    0,
+                    0
+                ],
+                "z": -3.600000000000001,
+                "z_m": -2.099999999999998,
+                "entra": "x2",
+                "sai": "a3",
+                "pivo": 0.2,
+                "razoes": [
+                    27.000000000000004,
+                    4.499999999999997,
+                    2.999999999999994
+                ]
+            },
+            {
+                "base": [
+                    "x1",
+                    "a2",
+                    "x2"
+                ],
+                "ld": [
+                    8.000000000000004,
+                    0.5000000000000012,
+                    2.999999999999994
+                ],
+                "linha_z": [
+                    0,
+                    0,
+                    2.333333333333333,
+                    1.8333333333333333,
+                    0,
+                    -1.8333333333333333
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    -1.6666666666666652,
+                    -1.666666666666666,
+                    0,
+                    2.666666666666666
+                ],
+                "z": -4.699999999999998,
+                "z_m": -0.5000000000000016,
+                "entra": "e3",
+                "sai": "a2",
+                "pivo": 1.6666666666666665,
+                "razoes": [
+                    4.800000000000002,
+                    0.30000000000000077,
+                    null
+                ]
+            },
+            {
+                "base": [
+                    "x1",
+                    "e3",
+                    "x2"
+                ],
+                "ld": [
+                    7.500000000000002,
+                    0.30000000000000077,
+                    4.499999999999997
+                ],
+                "linha_z": [
+                    0,
+                    0,
+                    0.5,
+                    0,
+                    -1.1,
+                    0
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0.9999999999999998,
+                    1
+                ],
+                "z": -5.25,
+                "z_m": 0,
+                "entra": null,
+                "sai": null,
+                "pivo": null,
+                "razoes": null
+            }
+        ],
+        "alternativas_x": [],
+        "nos": [
+            {
+                "id": 0,
+                "pai": null,
+                "profundidade": 0,
+                "corte": null,
+                "desfecho": "Branched",
+                "x": [
+                    7.5,
+                    4.5
+                ],
+                "z": 5.25
+            },
+            {
+                "id": 1,
+                "pai": 0,
+                "profundidade": 1,
+                "corte": "x1 <= 7",
+                "desfecho": "Integer",
+                "x": [
+                    7,
+                    5
+                ],
+                "z": 5.3
+            },
+            {
+                "id": 2,
+                "pai": 0,
+                "profundidade": 1,
+                "corte": "x1 >= 8",
+                "desfecho": "Infeasible",
+                "x": [
+                    8,
+                    3
+                ],
+                "z": 4.7
+            }
+        ],
+        "vertices": [
+            [
+                7.500000000000001,
+                4.499999999999997
+            ],
+            [
+                5.999999999999997,
+                5.999999999999997
+            ]
+        ],
+        "modelo_dual": {
+            "tipo": "max",
+            "c": [
+                -2.7,
+                6,
+                -6,
+                6
+            ],
+            "A": [
+                [
+                    -0.3,
+                    0.5,
+                    -0.5,
+                    0.6
+                ],
+                [
+                    -0.1,
+                    0.5,
+                    -0.5,
+                    0.4
+                ]
+            ],
+            "ops": [
+                "<=",
+                "<="
+            ],
+            "b": [
+                0.4,
+                0.5
+            ],
+            "variaveis": [
+                "y1",
+                "y2'",
+                "y2''",
+                "y3"
+            ]
+        }
+    },
+    "wyndor": {
+        "nome": "Wyndor Glass Co. (Max, só ≤)",
+        "status": "optimal",
+        "z": 36,
+        "x": [
+            2,
+            6
+        ],
+        "iteracoes": 3,
+        "alternativas": 0,
+        "inteiro_z": 36,
+        "inteiro_x": [
+            2,
+            6
+        ],
+        "nos_branch_and_bound": 1,
+        "dual_status": "optimal",
+        "dual_z": 36,
+        "precos_sombra": [
+            0,
+            1.5,
+            1
+        ],
+        "arredondamento_viavel": true,
+        "colunas": [
+            "x1",
+            "x2",
+            "s1",
+            "s2",
+            "s3"
+        ],
+        "linhas_invertidas": [],
+        "quadros": [
+            {
+                "base": [
+                    "s1",
+                    "s2",
+                    "s3"
+                ],
+                "ld": [
+                    4,
+                    12,
+                    18
+                ],
+                "linha_z": [
+                    -3,
+                    -5,
+                    0,
+                    0,
+                    0
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "z": 0,
+                "z_m": 0,
+                "entra": "x2",
+                "sai": "s2",
+                "pivo": 2,
+                "razoes": [
+                    null,
+                    6,
+                    9
+                ]
+            },
+            {
+                "base": [
+                    "s1",
+                    "x2",
+                    "s3"
+                ],
+                "ld": [
+                    4,
+                    6,
+                    6
+                ],
+                "linha_z": [
+                    -3,
+                    0,
+                    0,
+                    2.5,
+                    0
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "z": 30,
+                "z_m": 0,
+                "entra": "x1",
+                "sai": "s3",
+                "pivo": 3,
+                "razoes": [
+                    4,
+                    null,
+                    2
+                ]
+            },
+            {
+                "base": [
+                    "s1",
+                    "x2",
+                    "x1"
+                ],
+                "ld": [
+                    2,
+                    6,
+                    2
+                ],
+                "linha_z": [
+                    0,
+                    0,
+                    0,
+                    1.5,
+                    1
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "z": 36,
+                "z_m": 0,
+                "entra": null,
+                "sai": null,
+                "pivo": null,
+                "razoes": null
+            }
+        ],
+        "alternativas_x": [],
+        "nos": [
+            {
+                "id": 0,
+                "pai": null,
+                "profundidade": 0,
+                "corte": null,
+                "desfecho": "Integer",
+                "x": [
+                    2,
+                    6
+                ],
+                "z": 36
+            }
+        ],
+        "vertices": [
+            [
+                4,
+                3
+            ],
+            [
+                4,
+                0
+            ],
+            [
+                2,
+                6
+            ],
+            [
+                0,
+                6
+            ],
+            [
+                0,
+                0
+            ]
+        ],
+        "modelo_dual": {
+            "tipo": "min",
+            "c": [
+                4,
+                12,
+                18
+            ],
+            "A": [
+                [
+                    1,
+                    0,
+                    3
+                ],
+                [
+                    0,
+                    2,
+                    2
+                ]
+            ],
+            "ops": [
+                ">=",
+                ">="
+            ],
+            "b": [
+                3,
+                5
+            ],
+            "variaveis": [
+                "y1",
+                "y2",
+                "y3"
+            ]
+        }
+    },
+    "multiplas": {
+        "nome": "Soluções ótimas múltiplas",
+        "status": "optimal",
+        "z": 10,
+        "x": [
+            0,
+            2.5
+        ],
+        "iteracoes": 2,
+        "alternativas": 1,
+        "inteiro_z": 10,
+        "inteiro_x": [
+            1,
+            2
+        ],
+        "nos_branch_and_bound": 3,
+        "dual_status": "optimal",
+        "dual_z": 10,
+        "precos_sombra": [
+            2,
+            0
+        ],
+        "arredondamento_viavel": true,
+        "colunas": [
+            "x1",
+            "x2",
+            "s1",
+            "s2"
+        ],
+        "linhas_invertidas": [],
+        "quadros": [
+            {
+                "base": [
+                    "s1",
+                    "s2"
+                ],
+                "ld": [
+                    5,
+                    4
+                ],
+                "linha_z": [
+                    -2,
+                    -4,
+                    0,
+                    0
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "z": 0,
+                "z_m": 0,
+                "entra": "x2",
+                "sai": "s1",
+                "pivo": 2,
+                "razoes": [
+                    2.5,
+                    4
+                ]
+            },
+            {
+                "base": [
+                    "x2",
+                    "s2"
+                ],
+                "ld": [
+                    2.5,
+                    1.5
+                ],
+                "linha_z": [
+                    0,
+                    0,
+                    2,
+                    0
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "z": 10,
+                "z_m": 0,
+                "entra": null,
+                "sai": null,
+                "pivo": null,
+                "razoes": null
+            }
+        ],
+        "alternativas_x": [
+            [
+                3,
+                1
+            ]
+        ],
+        "nos": [
+            {
+                "id": 0,
+                "pai": null,
+                "profundidade": 0,
+                "corte": null,
+                "desfecho": "Branched",
+                "x": [
+                    0,
+                    2.5
+                ],
+                "z": 10
+            },
+            {
+                "id": 1,
+                "pai": 0,
+                "profundidade": 1,
+                "corte": "x2 <= 2",
+                "desfecho": "Integer",
+                "x": [
+                    1,
+                    2
+                ],
+                "z": 10
+            },
+            {
+                "id": 2,
+                "pai": 0,
+                "profundidade": 1,
+                "corte": "x2 >= 3",
+                "desfecho": "PrunedByBound",
+                "x": [],
+                "z": 10
+            }
+        ],
+        "vertices": [
+            [
+                3,
+                1
+            ],
+            [
+                0,
+                2.5
+            ],
+            [
+                4,
+                0
+            ],
+            [
+                0,
+                0
+            ]
+        ],
+        "modelo_dual": {
+            "tipo": "min",
+            "c": [
+                5,
+                4
+            ],
+            "A": [
+                [
+                    1,
+                    1
+                ],
+                [
+                    2,
+                    1
+                ]
+            ],
+            "ops": [
+                ">=",
+                ">="
+            ],
+            "b": [
+                2,
+                4
+            ],
+            "variaveis": [
+                "y1",
+                "y2"
+            ]
+        }
+    },
+    "inteira": {
+        "nome": "Inteira diferente do arredondamento",
+        "status": "optimal",
+        "z": 41.25,
+        "x": [
+            2.25,
+            3.75
+        ],
+        "iteracoes": 3,
+        "alternativas": 0,
+        "inteiro_z": 40,
+        "inteiro_x": [
+            0,
+            5
+        ],
+        "nos_branch_and_bound": 9,
+        "dual_status": "optimal",
+        "dual_z": 41.25,
+        "precos_sombra": [
+            1.25,
+            0.75
+        ],
+        "arredondamento_viavel": true,
+        "colunas": [
+            "x1",
+            "x2",
+            "s1",
+            "s2"
+        ],
+        "linhas_invertidas": [],
+        "quadros": [
+            {
+                "base": [
+                    "s1",
+                    "s2"
+                ],
+                "ld": [
+                    6,
+                    45
+                ],
+                "linha_z": [
+                    -5,
+                    -8,
+                    0,
+                    0
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "z": 0,
+                "z_m": 0,
+                "entra": "x2",
+                "sai": "s2",
+                "pivo": 9,
+                "razoes": [
+                    6,
+                    5
+                ]
+            },
+            {
+                "base": [
+                    "s1",
+                    "x2"
+                ],
+                "ld": [
+                    1,
+                    5
+                ],
+                "linha_z": [
+                    -0.5555555555555554,
+                    0,
+                    0,
+                    0.8888888888888888
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "z": 40,
+                "z_m": 0,
+                "entra": "x1",
+                "sai": "s1",
+                "pivo": 0.4444444444444444,
+                "razoes": [
+                    2.25,
+                    9
+                ]
+            },
+            {
+                "base": [
+                    "x1",
+                    "x2"
+                ],
+                "ld": [
+                    2.25,
+                    3.75
+                ],
+                "linha_z": [
+                    0,
+                    0,
+                    1.2499999999999996,
+                    0.75
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "z": 41.25,
+                "z_m": 0,
+                "entra": null,
+                "sai": null,
+                "pivo": null,
+                "razoes": null
+            }
+        ],
+        "alternativas_x": [],
+        "nos": [
+            {
+                "id": 0,
+                "pai": null,
+                "profundidade": 0,
+                "corte": null,
+                "desfecho": "Branched",
+                "x": [
+                    2.25,
+                    3.75
+                ],
+                "z": 41.25
+            },
+            {
+                "id": 1,
+                "pai": 0,
+                "profundidade": 1,
+                "corte": "x1 <= 2",
+                "desfecho": "Branched",
+                "x": [
+                    2,
+                    3.888888889
+                ],
+                "z": 41.111111111
+            },
+            {
+                "id": 2,
+                "pai": 0,
+                "profundidade": 1,
+                "corte": "x1 >= 3",
+                "desfecho": "Integer",
+                "x": [
+                    3,
+                    3
+                ],
+                "z": 39
+            },
+            {
+                "id": 3,
+                "pai": 1,
+                "profundidade": 2,
+                "corte": "x2 <= 3",
+                "desfecho": "PrunedByBound",
+                "x": [
+                    2,
+                    3
+                ],
+                "z": 34
+            },
+            {
+                "id": 4,
+                "pai": 1,
+                "profundidade": 2,
+                "corte": "x2 >= 4",
+                "desfecho": "Branched",
+                "x": [
+                    1.8,
+                    4
+                ],
+                "z": 41
+            },
+            {
+                "id": 5,
+                "pai": 4,
+                "profundidade": 3,
+                "corte": "x1 <= 1",
+                "desfecho": "Branched",
+                "x": [
+                    1,
+                    4.444444444
+                ],
+                "z": 40.555555556
+            },
+            {
+                "id": 6,
+                "pai": 4,
+                "profundidade": 3,
+                "corte": "x1 >= 2",
+                "desfecho": "Infeasible",
+                "x": [
+                    1.8,
+                    4
+                ],
+                "z": 41
+            },
+            {
+                "id": 7,
+                "pai": 5,
+                "profundidade": 4,
+                "corte": "x2 <= 4",
+                "desfecho": "PrunedByBound",
+                "x": [
+                    1,
+                    4
+                ],
+                "z": 37
+            },
+            {
+                "id": 8,
+                "pai": 5,
+                "profundidade": 4,
+                "corte": "x2 >= 5",
+                "desfecho": "Integer",
+                "x": [
+                    0,
+                    5
+                ],
+                "z": 40
+            }
+        ],
+        "vertices": [
+            [
+                2.25,
+                3.75
+            ],
+            [
+                6,
+                0
+            ],
+            [
+                0,
+                5
+            ],
+            [
+                0,
+                0
+            ]
+        ],
+        "modelo_dual": {
+            "tipo": "min",
+            "c": [
+                6,
+                45
+            ],
+            "A": [
+                [
+                    1,
+                    5
+                ],
+                [
+                    1,
+                    9
+                ]
+            ],
+            "ops": [
+                ">=",
+                ">="
+            ],
+            "b": [
+                5,
+                8
+            ],
+            "variaveis": [
+                "y1",
+                "y2"
+            ]
+        }
+    },
+    "dieta": {
+        "nome": "Dieta (Min, só ≥)",
+        "status": "optimal",
+        "z": 13,
+        "x": [
+            2,
+            3
+        ],
+        "iteracoes": 3,
+        "alternativas": 0,
+        "inteiro_z": 13,
+        "inteiro_x": [
+            2,
+            3
+        ],
+        "nos_branch_and_bound": 1,
+        "dual_status": "optimal",
+        "dual_z": 13,
+        "precos_sombra": [
+            1.4,
+            0.2
+        ],
+        "arredondamento_viavel": true,
+        "colunas": [
+            "x1",
+            "x2",
+            "e1",
+            "e2",
+            "a1",
+            "a2"
+        ],
+        "linhas_invertidas": [],
+        "quadros": [
+            {
+                "base": [
+                    "a1",
+                    "a2"
+                ],
+                "ld": [
+                    8,
+                    9
+                ],
+                "linha_z": [
+                    2,
+                    3,
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "linha_z_m": [
+                    -4,
+                    -3,
+                    1,
+                    1,
+                    0,
+                    0
+                ],
+                "z": 0,
+                "z_m": -17,
+                "entra": "x1",
+                "sai": "a2",
+                "pivo": 3,
+                "razoes": [
+                    8,
+                    3
+                ]
+            },
+            {
+                "base": [
+                    "a1",
+                    "x1"
+                ],
+                "ld": [
+                    5,
+                    3
+                ],
+                "linha_z": [
+                    0,
+                    2.3333333333333335,
+                    0,
+                    0.6666666666666666,
+                    0,
+                    -0.6666666666666666
+                ],
+                "linha_z_m": [
+                    0,
+                    -1.6666666666666667,
+                    1,
+                    -0.33333333333333326,
+                    0,
+                    1.3333333333333333
+                ],
+                "z": -6,
+                "z_m": -5,
+                "entra": "x2",
+                "sai": "a1",
+                "pivo": 1.6666666666666667,
+                "razoes": [
+                    3,
+                    9
+                ]
+            },
+            {
+                "base": [
+                    "x2",
+                    "x1"
+                ],
+                "ld": [
+                    3,
+                    2
+                ],
+                "linha_z": [
+                    0,
+                    0,
+                    1.4000000000000001,
+                    0.19999999999999996,
+                    -1.4000000000000001,
+                    -0.19999999999999996
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0,
+                    0,
+                    1,
+                    1
+                ],
+                "z": -13,
+                "z_m": 0,
+                "entra": null,
+                "sai": null,
+                "pivo": null,
+                "razoes": null
+            }
+        ],
+        "alternativas_x": [],
+        "nos": [
+            {
+                "id": 0,
+                "pai": null,
+                "profundidade": 0,
+                "corte": null,
+                "desfecho": "Integer",
+                "x": [
+                    2,
+                    3
+                ],
+                "z": 13
+            }
+        ],
+        "vertices": [
+            [
+                2,
+                3
+            ],
+            [
+                8,
+                0
+            ],
+            [
+                0,
+                9
+            ]
+        ],
+        "modelo_dual": {
+            "tipo": "max",
+            "c": [
+                8,
+                9
+            ],
+            "A": [
+                [
+                    1,
+                    3
+                ],
+                [
+                    2,
+                    1
+                ]
+            ],
+            "ops": [
+                "<=",
+                "<="
+            ],
+            "b": [
+                2,
+                3
+            ],
+            "variaveis": [
+                "y1",
+                "y2"
+            ]
+        }
+    },
+    "inviavel": {
+        "nome": "Problema inviável",
+        "status": "infeasible",
+        "z": null,
+        "x": null,
+        "iteracoes": 2,
+        "alternativas": 0,
+        "inteiro_z": null,
+        "inteiro_x": null,
+        "nos_branch_and_bound": null,
+        "dual_status": "unbounded",
+        "dual_z": null,
+        "precos_sombra": null,
+        "arredondamento_viavel": false,
+        "colunas": [
+            "x1",
+            "x2",
+            "s1",
+            "e2",
+            "a2"
+        ],
+        "linhas_invertidas": [],
+        "quadros": [
+            {
+                "base": [
+                    "s1",
+                    "a2"
+                ],
+                "ld": [
+                    2,
+                    5
+                ],
+                "linha_z": [
+                    -1,
+                    -1,
+                    0,
+                    0,
+                    0
+                ],
+                "linha_z_m": [
+                    -1,
+                    -1,
+                    0,
+                    1,
+                    0
+                ],
+                "z": 0,
+                "z_m": -5,
+                "entra": "x1",
+                "sai": "s1",
+                "pivo": 1,
+                "razoes": [
+                    2,
+                    5
+                ]
+            },
+            {
+                "base": [
+                    "x1",
+                    "a2"
+                ],
+                "ld": [
+                    2,
+                    3
+                ],
+                "linha_z": [
+                    0,
+                    0,
+                    1,
+                    0,
+                    0
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    1,
+                    1,
+                    0
+                ],
+                "z": 2,
+                "z_m": -3,
+                "entra": null,
+                "sai": null,
+                "pivo": null,
+                "razoes": null
+            }
+        ],
+        "alternativas_x": [],
+        "nos": [],
+        "vertices": [],
+        "modelo_dual": {
+            "tipo": "min",
+            "c": [
+                2,
+                -5
+            ],
+            "A": [
+                [
+                    1,
+                    -1
+                ],
+                [
+                    1,
+                    -1
+                ]
+            ],
+            "ops": [
+                ">=",
+                ">="
+            ],
+            "b": [
+                1,
+                1
+            ],
+            "variaveis": [
+                "y1",
+                "y2"
+            ]
+        }
+    },
+    "ilimitado": {
+        "nome": "Problema ilimitado",
+        "status": "unbounded",
+        "z": null,
+        "x": null,
+        "iteracoes": 2,
+        "alternativas": 0,
+        "inteiro_z": null,
+        "inteiro_x": null,
+        "nos_branch_and_bound": null,
+        "dual_status": "infeasible",
+        "dual_z": null,
+        "precos_sombra": null,
+        "arredondamento_viavel": false,
+        "colunas": [
+            "x1",
+            "x2",
+            "s1"
+        ],
+        "linhas_invertidas": [],
+        "quadros": [
+            {
+                "base": [
+                    "s1"
+                ],
+                "ld": [
+                    2
+                ],
+                "linha_z": [
+                    -1,
+                    -1,
+                    0
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0
+                ],
+                "z": 0,
+                "z_m": 0,
+                "entra": "x1",
+                "sai": "s1",
+                "pivo": 1,
+                "razoes": [
+                    2
+                ]
+            },
+            {
+                "base": [
+                    "x1"
+                ],
+                "ld": [
+                    2
+                ],
+                "linha_z": [
+                    0,
+                    -2,
+                    1
+                ],
+                "linha_z_m": [
+                    0,
+                    0,
+                    0
+                ],
+                "z": 2,
+                "z_m": 0,
+                "entra": "x2",
+                "sai": null,
+                "pivo": null,
+                "razoes": [
+                    null
+                ]
+            }
+        ],
+        "alternativas_x": [],
+        "nos": [],
+        "vertices": [
+            [
+                2,
+                0
+            ],
+            [
+                0,
+                0
+            ]
+        ],
+        "modelo_dual": {
+            "tipo": "min",
+            "c": [
+                2
+            ],
+            "A": [
+                [
+                    1
+                ],
+                [
+                    -1
+                ]
+            ],
+            "ops": [
+                ">=",
+                ">="
+            ],
+            "b": [
+                1,
+                1
+            ],
+            "variaveis": [
+                "y1"
+            ]
+        }
+    }
+}

@@ -1,0 +1,720 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Pivô</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#eef3f2; --panel:#ffffff; --panel2:#f6f9f8; --ink:#14212a; --muted:#566a71; --line:#d3dedc;
+  --accent:#0b767b; --accent-ink:#ffffff; --region:rgba(11,118,123,.16);
+  --opt:#c9650f; --int:#6445bd; --bad:#c03434; --good:#23804a;
+  --pivot:#ffe2b8; --enter:rgba(201,101,15,.09); --leave:rgba(100,69,189,.09);
+  --grid:#e2eae8;
+  --c1:#1f6fb2; --c2:#b8386b; --c3:#2f8a3c; --c4:#8a5a12; --c5:#5b4db0; --c6:#0e8a8a; --c7:#a3471a; --c8:#556b2f;
+  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#0d1517; --panel:#142024; --panel2:#18272b; --ink:#e3ecea; --muted:#93a8aa; --line:#2a3b3f;
+    --accent:#3cb4b6; --accent-ink:#06201f; --region:rgba(60,180,182,.18);
+    --opt:#f0994a; --int:#a58ff2; --bad:#ee6a6a; --good:#5cc27f;
+    --pivot:#5a3d14; --enter:rgba(240,153,74,.10); --leave:rgba(165,143,242,.10);
+    --grid:#1f2e32;
+    --c1:#6aaee8; --c2:#e579a6; --c3:#6fcf7c; --c4:#d9a45a; --c5:#9d92ee; --c6:#4fcaca; --c7:#e8875a; --c8:#a7c46a;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#0d1517; --panel:#142024; --panel2:#18272b; --ink:#e3ecea; --muted:#93a8aa; --line:#2a3b3f;
+  --accent:#3cb4b6; --accent-ink:#06201f; --region:rgba(60,180,182,.18);
+  --opt:#f0994a; --int:#a58ff2; --bad:#ee6a6a; --good:#5cc27f;
+  --pivot:#5a3d14; --enter:rgba(240,153,74,.10); --leave:rgba(165,143,242,.10);
+  --grid:#1f2e32;
+  --c1:#6aaee8; --c2:#e579a6; --c3:#6fcf7c; --c4:#d9a45a; --c5:#9d92ee; --c6:#4fcaca; --c7:#e8875a; --c8:#a7c46a;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;padding-inline:16px;padding-block:0 40px}
+.wrap{max-width:1320px;margin:0 auto}
+header.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:18px 14px;border-bottom:1px solid var(--line);margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand svg{flex:none}
+.brand h1{font-family:var(--display);font-weight:800;font-size:28px;letter-spacing:-.01em;margin:0;line-height:1}
+.brand p{margin:3px 0 0;color:var(--muted);font-size:13px}
+.hdr-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:var(--panel)}
+.seg button{border:0;background:transparent;color:var(--ink);font:500 13px var(--body);padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.layout{display:grid;grid-template-columns:minmax(300px,410px) 1fr;gap:20px;align-items:start}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.editor{position:sticky;top:calc(env(safe-area-inset-top,0px) + 12px)}
+@media (max-width:900px){.editor{position:static}}
+h2{font-family:var(--display);font-weight:600;font-size:19px;margin:0 0 10px;text-wrap:balance}
+h3{font-family:var(--display);font-weight:600;font-size:16px;margin:18px 0 8px}
+.lbl{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.field{display:flex;flex-direction:column;gap:4px}
+select,input[type=text]{font:14px var(--mono);color:var(--ink);background:var(--panel2);border:1px solid var(--line);border-radius:6px;padding:5px 7px}
+input[type=text]{width:100%;min-width:0;text-align:right}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.mtable{width:100%;border-collapse:separate;border-spacing:4px 5px;margin-top:10px}
+.mtable th{font:600 12px var(--mono);color:var(--muted);text-align:center}
+.mtable td.rl{font:600 12px var(--mono);color:var(--muted);white-space:nowrap;padding-right:2px}
+.mtable td.op select{padding:5px 2px;width:52px}
+.mtable td.rhs input{width:64px}
+.nonneg{font:13px var(--mono);color:var(--muted);margin:4px 0 0 4px}
+.btn{font:600 14px var(--body);border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--accent)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.note{font-size:13px;color:var(--muted);margin:10px 0 0}
+.err{color:var(--bad);font-size:13px;margin-top:8px}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;border-bottom:1px solid var(--line);margin-bottom:16px}
+.tabs button{border:0;background:transparent;color:var(--muted);font:600 14px var(--body);padding:9px 12px;cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1px}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--accent)}
+.tabs .bonus{font:600 10px var(--body);color:var(--int);border:1px solid var(--int);border-radius:10px;padding:0 5px;margin-left:5px;vertical-align:2px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:flex;flex-direction:column;gap:4px}
+.big{font:600 22px var(--mono);font-variant-numeric:tabular-nums}
+.pill{display:inline-block;font:600 12px var(--body);border-radius:20px;padding:2px 10px;border:1px solid currentColor;width:fit-content}
+.pill.ok{color:var(--good)} .pill.bad{color:var(--bad)} .pill.warn{color:var(--opt)} .pill.int{color:var(--int)}
+.math{font:14px/1.7 var(--mono);background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 14px;overflow-x:auto;white-space:pre}
+.scroll{overflow-x:auto}
+table.tab{border-collapse:collapse;font:13px var(--mono);font-variant-numeric:tabular-nums;margin:6px 0 4px;min-width:100%}
+table.tab th,table.tab td{border:1px solid var(--line);padding:5px 9px;text-align:right;white-space:nowrap}
+table.tab th{background:var(--panel2);font-weight:600;text-align:center}
+table.tab td.base{text-align:left;font-weight:600}
+table.tab tr.zrow td{background:var(--panel2);font-weight:600}
+table.tab td.ce,table.tab th.ce{background:var(--enter)}
+table.tab tr.rl td{background:var(--leave)}
+table.tab td.pv{background:var(--pivot);font-weight:700;outline:2px solid var(--opt);outline-offset:-2px}
+.iter{margin-bottom:18px}
+.iter .cap{font-size:14px;margin:0 0 2px}
+.iter .cap b{font-family:var(--display)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font:13px var(--mono);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.sw{width:18px;height:3px;border-radius:2px;display:inline-block}
+.layers{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-bottom:8px}
+.layers label{display:inline-flex;gap:5px;align-items:center;cursor:pointer}
+.plotbox{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px;overflow-x:auto}
+.plotbox svg{display:block;width:100%;height:auto;min-width:520px}
+.tree{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.tree li{border:1px solid var(--line);border-left-width:4px;border-radius:8px;padding:7px 10px;background:var(--panel2);font-size:13px}
+.tree li.int{border-left-color:var(--int)} .tree li.best{border-left-color:var(--int);background:var(--leave)}
+.tree li.cut{border-left-color:var(--bad)} .tree li.branch{border-left-color:var(--opt)}
+.tree .nid{font:600 12px var(--mono);color:var(--muted)}
+.muted{color:var(--muted)}
+p{max-width:75ch}
+.mono{font-family:var(--mono)}
+.stepbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 14px}
+.btn.sm{padding:6px 12px;font-size:13px}
+.btn:disabled{opacity:.4;cursor:default}
+.steplbl{font:600 13px var(--mono);color:var(--muted)}
+.foot{margin-top:24px;color:var(--muted);font-size:12px}
+@media (prefers-reduced-motion:no-preference){.tabpanel{animation:fade .18s ease-out}}
+@keyframes fade{from{opacity:.4}to{opacity:1}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<header class="top">
+  <div class="brand">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true">
+      <rect x="2" y="2" width="40" height="40" rx="9" fill="var(--accent)"/>
+      <path d="M8 16h28M8 28h28M16 8v28M28 8v28" stroke="var(--accent-ink)" stroke-width="1.6" opacity=".55"/>
+      <rect x="16" y="16" width="12" height="12" fill="var(--opt)"/>
+      <circle cx="22" cy="22" r="2.6" fill="var(--accent-ink)"/>
+    </svg>
+    <div>
+      <h1>Dr. Pivô</h1>
+      <p>O Simplex que dá o diagnóstico ótimo · Big M · Branch and Bound · Dual</p>
+    </div>
+  </div>
+  <div class="hdr-tools">
+    <span class="lbl">Números</span>
+    <div class="seg" role="group" aria-label="Formato dos números">
+      <button id="fmtDec" aria-pressed="true">Decimal</button>
+      <button id="fmtFrac" aria-pressed="false">Fração</button>
+    </div>
+  </div>
+</header>
+
+<div class="layout">
+  <section class="panel editor" aria-label="Modelo">
+    <h2>Modelo de programação linear</h2>
+    <div class="row">
+      <div class="field"><span class="lbl">Exemplo</span>
+        <select id="preset"></select></div>
+    </div>
+    <div class="row" style="margin-top:10px">
+      <div class="field"><span class="lbl">Objetivo</span>
+        <div class="seg" role="group" aria-label="Tipo de objetivo">
+          <button id="tMax" aria-pressed="false">Max</button>
+          <button id="tMin" aria-pressed="true">Min</button>
+        </div></div>
+      <div class="field"><span class="lbl">Variáveis</span><select id="nVars"></select></div>
+      <div class="field"><span class="lbl">Restrições</span><select id="nCons"></select></div>
+    </div>
+    <div id="grid"></div>
+    <p class="nonneg" id="nonneg"></p>
+    <div class="actions">
+      <button class="btn" id="solve">Resolver</button>
+      <button class="btn ghost" id="copy">Copiar relatório</button>
+    </div>
+    <div class="err" id="err" role="alert"></div>
+    <p class="note" id="presetNote"></p>
+    <p class="note">Aceita vírgula ou ponto decimal e frações como 1/3.</p>
+  </section>
+
+  <main class="panel" aria-label="Resultados">
+    <nav class="tabs" role="tablist" id="tabs">
+      <button role="tab" data-tab="resumo" aria-selected="true">Resumo</button>
+      <button role="tab" data-tab="quadros" aria-selected="false">Quadros Simplex</button>
+      <button role="tab" data-tab="grafico" aria-selected="false">Gráfico</button>
+      <button role="tab" data-tab="inteira" aria-selected="false">Solução inteira</button>
+      <button role="tab" data-tab="dual" aria-selected="false">Dual<span class="bonus">+4</span></button>
+    </nav>
+    <div id="out"></div>
+  </main>
+</div>
+<p class="foot">Dr. Pivô v1.2 · Projeto final de Pesquisa Operacional · Método Simplex na forma tabular (método do Big M), inspirado no TORA.</p>
+</div>
+
+<script src="solver.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const PRESETS = {
+  radio: { name: 'Radioterapia (Hillier & Lieberman)', type: 'min', c: [0.4, 0.5], A: [[0.3, 0.1], [0.5, 0.5], [0.6, 0.4]], ops: ['<=', '=', '>='], b: [2.7, 6, 6],
+    note: 'x1 e x2 são as doses (kilorad) dos feixes 1 e 2. Z é a radiação média absorvida pela anatomia saudável. R1: áreas críticas (≤ 2,7). R2: dose exata no tumor (= 6). R3: centro do tumor (≥ 6).' },
+  wyndor: { name: 'Wyndor Glass Co. (Max, só ≤)', type: 'max', c: [3, 5], A: [[1, 0], [0, 2], [3, 2]], ops: ['<=', '<=', '<='], b: [4, 12, 18],
+    note: 'Clássico do livro: lucro de dois produtos limitado pela capacidade de três fábricas.' },
+  mult: { name: 'Soluções ótimas múltiplas', type: 'max', c: [2, 4], A: [[1, 2], [1, 1]], ops: ['<=', '<='], b: [5, 4],
+    note: 'A função objetivo é paralela à restrição R1, então todo o segmento entre dois vértices é ótimo.' },
+  inteira: { name: 'Inteira ≠ arredondamento', type: 'max', c: [5, 8], A: [[1, 1], [5, 9]], ops: ['<=', '<='], b: [6, 45],
+    note: 'O ótimo contínuo arredondado cai fora da região viável; o Branch and Bound encontra o ótimo inteiro verdadeiro.' },
+  dieta: { name: 'Dieta (Min, só ≥)', type: 'min', c: [2, 3], A: [[1, 2], [3, 1]], ops: ['>=', '>='], b: [8, 9],
+    note: 'Minimizar custo atendendo a dois requisitos mínimos de nutrientes. Região viável ilimitada.' },
+  inviavel: { name: 'Problema inviável', type: 'max', c: [1, 1], A: [[1, 1], [1, 1]], ops: ['<=', '>='], b: [2, 5],
+    note: 'As restrições se contradizem: a variável artificial não sai da base.' },
+  ilimitado: { name: 'Problema ilimitado', type: 'max', c: [1, 1], A: [[1, -1]], ops: ['<='], b: [2],
+    note: 'Nenhuma razão positiva no teste da razão mínima: Z cresce sem limite.' }
+};
+const deep = o => JSON.parse(JSON.stringify(o));
+let model = deep(PRESETS.radio);
+let useFrac = false, last = null, tab = 'resumo';
+let layers = { region: true, cons: true, level: true, ints: true, round: true, verts: true, path: true };
+let stepIdx = null; // null = todos os quadros; número = modo passo a passo
+
+const f = v => fmtNum(v, useFrac).replace('.', ',');
+const pt = x => '(' + x.map(f).join('; ') + ')';
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const opTxt = o => o === '<=' ? '≤' : o === '>=' ? '≥' : '=';
+function sub(name) { return esc(name).replace(/^([a-zA-Z])(\d+)/, '$1<sub>$2</sub>'); }
+function vn(p, j) { return (p.varNames && p.varNames[j]) || 'x' + (j + 1); }
+
+function parseNum(s) {
+  s = String(s).trim().replace(/\s/g, '').replace(',', '.').replace('−', '-');
+  if (s === '') return NaN;
+  if (s.includes('/')) { const [a, b] = s.split('/').map(Number); return b ? a / b : NaN; }
+  return Number(s);
+}
+const show = v => String(Math.round(v * 1e8) / 1e8).replace('.', ',');
+
+/* ---------- Editor ---------- */
+function initEditor() {
+  const ps = $('#preset');
+  ps.innerHTML = Object.entries(PRESETS).map(([k, v]) => `<option value="${k}">${esc(v.name)}</option>`).join('') + '<option value="custom">Meu modelo</option>';
+  $('#nVars').innerHTML = [2, 3, 4, 5, 6].map(n => `<option>${n}</option>`).join('');
+  $('#nCons').innerHTML = [1, 2, 3, 4, 5, 6, 7, 8].map(n => `<option>${n}</option>`).join('');
+  ps.onchange = () => { if (ps.value !== 'custom') { model = deep(PRESETS[ps.value]); renderEditor(); solveAll(); } };
+  $('#tMax').onclick = () => { model.type = 'max'; markCustom(); renderEditor(); };
+  $('#tMin').onclick = () => { model.type = 'min'; markCustom(); renderEditor(); };
+  $('#nVars').onchange = e => { resize(+e.target.value, model.A.length); };
+  $('#nCons').onchange = e => { resize(model.c.length, +e.target.value); };
+  $('#solve').onclick = solveAll;
+  $('#copy').onclick = copyReport;
+  $('#fmtDec').onclick = () => setFmt(false);
+  $('#fmtFrac').onclick = () => setFmt(true);
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => { tab = b.dataset.tab; renderOut(); });
+}
+function setFmt(fr) { useFrac = fr; $('#fmtDec').setAttribute('aria-pressed', !fr); $('#fmtFrac').setAttribute('aria-pressed', fr); renderOut(); }
+function markCustom() { $('#preset').value = 'custom'; $('#presetNote').textContent = ''; }
+function resize(n, m) {
+  readEditor(true);
+  model.c = Array.from({ length: n }, (_, j) => model.c[j] ?? 0);
+  model.A = Array.from({ length: m }, (_, i) => Array.from({ length: n }, (_, j) => (model.A[i] || [])[j] ?? 0));
+  model.ops = Array.from({ length: m }, (_, i) => model.ops[i] || '<=');
+  model.b = Array.from({ length: m }, (_, i) => model.b[i] ?? 0);
+  markCustom(); renderEditor();
+}
+function renderEditor() {
+  const n = model.c.length, m = model.A.length;
+  $('#tMax').setAttribute('aria-pressed', model.type === 'max');
+  $('#tMin').setAttribute('aria-pressed', model.type === 'min');
+  $('#nVars').value = n; $('#nCons').value = m;
+  let h = '<div class="scroll"><table class="mtable"><thead><tr><th></th>';
+  for (let j = 0; j < n; j++) h += `<th>x<sub>${j + 1}</sub></th>`;
+  h += '<th></th><th>LD</th></tr></thead><tbody>';
+  h += `<tr><td class="rl">${model.type === 'max' ? 'Max' : 'Min'} Z</td>`;
+  for (let j = 0; j < n; j++) h += `<td><input type="text" id="c${j}" aria-label="coeficiente de x${j + 1} em Z" value="${show(model.c[j])}"></td>`;
+  h += '<td></td><td></td></tr>';
+  for (let i = 0; i < m; i++) {
+    h += `<tr><td class="rl">R${i + 1}</td>`;
+    for (let j = 0; j < n; j++) h += `<td><input type="text" id="a${i}_${j}" aria-label="R${i + 1}, x${j + 1}" value="${show(model.A[i][j])}"></td>`;
+    h += `<td class="op"><select id="op${i}" aria-label="sinal de R${i + 1}">${['<=', '>=', '='].map(o => `<option value="${o}" ${model.ops[i] === o ? 'selected' : ''}>${opTxt(o)}</option>`).join('')}</select></td>`;
+    h += `<td class="rhs"><input type="text" id="b${i}" aria-label="lado direito de R${i + 1}" value="${show(model.b[i])}"></td></tr>`;
+  }
+  h += '</tbody></table></div>';
+  $('#grid').innerHTML = h;
+  $('#nonneg').innerHTML = Array.from({ length: n }, (_, j) => `x<sub>${j + 1}</sub>`).join(', ') + ' ≥ 0';
+  const pk = $('#preset').value;
+  $('#presetNote').textContent = PRESETS[pk] ? PRESETS[pk].note : '';
+  $('#grid').querySelectorAll('input,select').forEach(el => el.addEventListener('change', () => { markCustom(); }));
+}
+function readEditor(silent) {
+  const n = model.c.length, m = model.A.length, bad = [];
+  const get = (id, lab) => { const el = document.getElementById(id); if (!el) return 0; const v = parseNum(el.value); if (!isFinite(v)) bad.push(lab); return isFinite(v) ? v : 0; };
+  for (let j = 0; j < n; j++) model.c[j] = get('c' + j, 'Z, x' + (j + 1));
+  for (let i = 0; i < m; i++) {
+    for (let j = 0; j < n; j++) model.A[i][j] = get(`a${i}_${j}`, `R${i + 1}, x${j + 1}`);
+    const op = document.getElementById('op' + i); if (op) model.ops[i] = op.value;
+    model.b[i] = get('b' + i, `R${i + 1}, LD`);
+  }
+  if (!silent && bad.length) return 'Valor inválido em: ' + bad.join(', ') + '. Use números como 2,7 ou 1/3.';
+  return '';
+}
+
+/* ---------- Resolução ---------- */
+function solveAll() {
+  const e = readEditor(false);
+  $('#err').textContent = e;
+  if (e) { last = null; $('#out').innerHTML = '<p class="note">Corrija o valor indicado e clique em Resolver.</p>'; return; }
+  const p = { type: model.type, c: model.c.slice(), A: model.A.map(r => r.slice()), ops: model.ops.slice(), b: model.b.slice() };
+  const res = simplex(p);
+  let bb = null, ro = null;
+  if (res.status === 'optimal') { bb = branchAndBound(p); ro = rounding(p, res.x); }
+  const D = buildDual(p);
+  const dres = simplex(D.dual);
+  last = { p, res, bb, ro, D, dres };
+  stepIdx = null;
+  renderOut();
+}
+
+/* ---------- Textos auxiliares ---------- */
+function statusPill(s) {
+  return { optimal: '<span class="pill ok">Ótima encontrada</span>', infeasible: '<span class="pill bad">Inviável</span>', unbounded: '<span class="pill warn">Ilimitada</span>', maxiter: '<span class="pill warn">Limite de iterações</span>' }[s];
+}
+function linTxt(coefs, names) {
+  let s = '';
+  coefs.forEach((c, j) => {
+    if (Math.abs(c) < 1e-12) return;
+    const a = Math.abs(c), sign = c < 0 ? (s ? ' − ' : '−') : (s ? ' + ' : '');
+    s += sign + (Math.abs(a - 1) < 1e-12 ? '' : f(a)) + names[j];
+  });
+  return s || '0';
+}
+function modelTxt(p) {
+  const names = p.c.map((_, j) => vn(p, j));
+  let t = `${p.type === 'max' ? 'Max' : 'Min'} Z = ${linTxt(p.c, names)}\nsujeito a:\n`;
+  p.A.forEach((a, i) => { t += `  R${i + 1}: ${linTxt(a, names)} ${opTxt(p.ops[i])} ${f(p.b[i])}\n`; });
+  t += `  ${names.join(', ')} ≥ 0`;
+  return t;
+}
+function standardTxt(res, p) {
+  const tb = res.tb, it = res.iters[0], names = tb.cols.map(c => c.name);
+  const objC = new Array(tb.N).fill(0);
+  for (let j = 0; j < tb.n; j++) objC[j] = tb.sgn * p.c[j];
+  let obj = linTxt(objC, names);
+  tb.cols.forEach(c => { if (c.kind === 'a') obj += ' − M' + c.name; });
+  let t = `${tb.sgn < 0 ? 'Max (−Z)' : 'Max Z'} = ${obj}\nsujeito a:\n`;
+  // restrições na forma do quadro inicial (antes da eliminação de M)
+  it.T.forEach((r, i) => { t += `  ${linTxt(r.a, names)} = ${f(r.b)}\n`; });
+  t += `  ${names.join(', ')} ≥ 0`;
+  if (tb.flipped.length) t += `\n  (restrições ${tb.flipped.map(i => 'R' + (i + 1)).join(', ')} multiplicadas por −1 para deixar o LD ≥ 0)`;
+  return t;
+}
+
+function mc(m, c) {
+  if (Math.abs(m) < 1e-9) return f(c);
+  const mp = (Math.abs(m - 1) < 1e-9 ? '' : Math.abs(m + 1) < 1e-9 ? '−' : f(m)) + 'M';
+  if (Math.abs(c) < 1e-9) return mp;
+  return mp + (c < 0 ? ' − ' : ' + ') + f(Math.abs(c));
+}
+
+/* ---------- Quadro Simplex ---------- */
+function tableauHTML(it, tb, final) {
+  const cols = tb.cols;
+  const zl = tb.sgn < 0 ? '−Z' : 'Z';
+  let h = '<div class="scroll"><table class="tab"><thead><tr><th>Base</th>';
+  cols.forEach((c, j) => h += `<th class="${j === it.enter ? 'ce' : ''}">${sub(c.name)}</th>`);
+  h += '<th>LD</th>' + (it.ratios ? '<th>Razão</th>' : '') + '</tr></thead><tbody>';
+  h += `<tr class="zrow"><td class="base">${zl}</td>`;
+  cols.forEach((c, j) => h += `<td class="${j === it.enter ? 'ce' : ''}">${mc(it.zm[j], it.zc[j])}</td>`);
+  h += `<td>${mc(it.rm, it.rc)}</td>` + (it.ratios ? '<td></td>' : '') + '</tr>';
+  it.T.forEach((r, i) => {
+    h += `<tr class="${i === it.leave ? 'rl' : ''}"><td class="base">${sub(cols[it.basis[i]].name)}</td>`;
+    r.a.forEach((v, j) => {
+      const cls = (i === it.leave && j === it.enter) ? 'pv' : (j === it.enter ? 'ce' : '');
+      h += `<td class="${cls}">${f(v)}</td>`;
+    });
+    h += `<td>${f(r.b)}</td>`;
+    if (it.ratios) h += `<td>${it.ratios[i] === null ? '—' : f(it.ratios[i])}</td>`;
+    h += '</tr>';
+  });
+  return h + '</tbody></table></div>';
+}
+function iterCaption(it, tb, k, isLast, status) {
+  const cols = tb.cols;
+  if (it.enter !== null && it.leave !== null) {
+    const pv = it.T[it.leave].a[it.enter];
+    return `<b>Quadro ${k}.</b> Entra <b>${sub(cols[it.enter].name)}</b> (coeficiente mais negativo na linha ${tb.sgn < 0 ? '−Z' : 'Z'}), sai <b>${sub(cols[it.basis[it.leave]].name)}</b> (menor razão). Pivô = ${f(pv)}.`;
+  }
+  if (it.enter !== null && status === 'infeasible') return `<b>Quadro ${k}.</b> Entra ${sub(cols[it.enter].name)}, mas nenhuma razão é positiva e ainda há variável artificial positiva na base. A fase 1 (minimizar a soma das artificiais) confirma que não existe solução viável: o problema é inviável, não ilimitado.`;
+  if (it.enter !== null) return `<b>Quadro ${k}.</b> Entra ${sub(cols[it.enter].name)}, mas nenhuma razão é positiva: a solução é ilimitada.`;
+  if (status === 'infeasible') return `<b>Quadro ${k} (final).</b> Nenhum coeficiente negativo, mas uma variável artificial continua na base com valor positivo: o problema é inviável.`;
+  return `<b>Quadro ${k} (ótimo).</b> Todos os coeficientes da linha ${tb.sgn < 0 ? '−Z' : 'Z'} são ≥ 0.`;
+}
+function iterationsHTML(res) {
+  const tb = res.tb;
+  return res.iters.map((it, k) => `<div class="iter"><p class="cap">${iterCaption(it, tb, k, k === res.iters.length - 1, res.status)}</p>${tableauHTML(it, tb)}</div>`).join('');
+}
+
+/* ---------- Resumo ---------- */
+function renderResumo() {
+  const { p, res, bb, ro, dres } = last;
+  const names = p.c.map((_, j) => vn(p, j));
+  let h = '<div class="cards">';
+  h += `<div class="card"><span class="lbl">Situação</span>${statusPill(res.status)}<span class="muted">${res.iters.length - 1} iteração(ões) do Simplex</span></div>`;
+  if (res.status === 'optimal') {
+    h += `<div class="card"><span class="lbl">Solução ótima (contínua)</span><span class="big">Z* = ${f(res.z)}</span><span class="mono">${names.map((n, j) => `${sub(n)} = ${f(res.x[j])}`).join('<br>')}</span></div>`;
+    if (bb && bb.best) h += `<div class="card"><span class="lbl">Ótima inteira (Branch and Bound)</span><span class="big">Z = ${f(bb.best.z)}</span><span class="mono">${pt(bb.best.x)}</span></div>`;
+    else if (bb) h += `<div class="card"><span class="lbl">Ótima inteira</span>${bb.truncated ? '<span class="pill warn">Não encontrada no limite de busca</span>' : '<span class="pill bad">Sem solução inteira</span>'}</div>`;
+    if (bb && bb.best && bb.truncated) h += `<div class="card"><span class="lbl">Atenção</span><span class="muted">O Branch and Bound parou no limite de ${bb.timeout ? 'tempo' : 'nós'}; a inteira mostrada é a melhor encontrada, sem prova de otimalidade.</span></div>`;
+    if (ro) h += `<div class="card"><span class="lbl">Inteira por arredondamento</span><span class="mono">Mais próximo: ${pt(ro.nearest)} ${ro.nearestFeasible ? '<span class="pill ok">viável</span>' : '<span class="pill bad">inviável</span>'}</span>${ro.best ? `<span class="mono">Melhor piso/teto viável: ${pt(ro.best.x)}, Z = ${f(ro.best.z)}</span>` : '<span class="muted">Nenhuma combinação piso/teto é viável.</span>'}</div>`;
+    h += `<div class="card"><span class="lbl">Dual</span>${dres.status === 'optimal' ? `<span class="big">W* = ${f(dres.z)}</span><span class="muted">${Math.abs(dres.z - res.z) < 1e-6 ? 'Igual a Z*: dualidade forte confirmada.' : 'Diferente de Z*: verifique o modelo.'}</span>` : statusPill(dres.status)}</div>`;
+  }
+  h += '</div>';
+  if (res.status === 'optimal') {
+    if (res.alternatives.length) {
+      const a = res.alternatives[0];
+      h += `<h3>Soluções ótimas múltiplas <span class="pill int">bônus</span></h3><p>No quadro ótimo, a variável não básica <b class="mono">${sub(a.enterName)}</b> tem coeficiente zero na linha Z. Colocando-a na base, obtém-se outro vértice ótimo com o mesmo Z = ${f(res.z)}:</p>`;
+      h += `<div class="math">X₁* = ${pt(res.x)}\nX₂* = ${pt(a.x)}\n\nTodas as soluções ótimas:  X = λ·X₁* + (1 − λ)·X₂*,  0 ≤ λ ≤ 1\n${names.map((n, j) => `  ${n} = ${f(res.x[j])}λ + ${f(a.x[j])}(1 − λ)`).join('\n')}</div>`;
+      res.alternatives.slice(1).forEach(al => h += `<p class="mono">Outro vértice ótimo: ${pt(al.x)}</p>`);
+    } else if (res.rayMultiple) {
+      h += `<h3>Soluções ótimas múltiplas</h3><p>Há variável não básica com coeficiente zero cuja coluna não tem razão positiva: existem infinitas soluções ótimas ao longo de uma semirreta.</p>`;
+    } else {
+      h += `<p class="note">Nenhum coeficiente zero para variáveis não básicas no quadro ótimo: a solução ótima é única.</p>`;
+    }
+  }
+  h += `<h3>Modelo</h3><div class="math">${esc(modelTxt(p))}</div>`;
+  h += `<h3>Forma padrão aumentada (método do Big M)</h3><div class="math">${esc(standardTxt(res, p))}</div>`;
+  h += `<p class="note">s = folga (≤), e = excesso (≥), a = artificial (≥ e =), penalizada com M, um número muito grande.${p.type === 'min' ? ' Como o objetivo é Min, o Simplex maximiza −Z; no final, Z* = −(−Z).' : ''}</p>`;
+  return h;
+}
+
+/* ---------- Gráfico ---------- */
+function niceStep(r) { const pw = Math.pow(10, Math.floor(Math.log10(r))); const n = r / pw; return (n < 1.5 ? 1 : n < 3 ? 2 : n < 7 ? 5 : 10) * pw; }
+function clipLine(a, b, k, X, Y) {
+  const pts = [];
+  const add = q => { if (q[0] >= -1e-9 && q[0] <= X + 1e-9 && q[1] >= -1e-9 && q[1] <= Y + 1e-9 && !pts.some(o => Math.abs(o[0] - q[0]) < 1e-9 && Math.abs(o[1] - q[1]) < 1e-9)) pts.push(q); };
+  if (Math.abs(b) > 1e-12) { add([0, k / b]); add([X, (k - a * X) / b]); }
+  if (Math.abs(a) > 1e-12) { add([k / a, 0]); add([(k - b * Y) / a, Y]); }
+  return pts.length >= 2 ? [pts[0], pts[pts.length - 1]] : null;
+}
+function renderGrafico() {
+  const { p, res, bb, ro } = last;
+  if (p.c.length !== 2) return '<p>O método gráfico está disponível para modelos com 2 variáveis. Os quadros Simplex, a solução inteira e o dual funcionam para qualquer número de variáveis.</p>';
+  const verts = region2D(p, 1, 1).vertices;
+  let mx = 0, my = 0;
+  const consider = q => { mx = Math.max(mx, q[0]); my = Math.max(my, q[1]); };
+  verts.forEach(consider);
+  if (res.status === 'optimal') { consider(res.x); res.alternatives.forEach(a => consider(a.x)); }
+  if (mx === 0 || my === 0 || verts.length < 2) p.A.forEach((a, i) => { if (a[0] > 1e-12 && p.b[i] / a[0] > 0) mx = Math.max(mx, p.b[i] / a[0]); if (a[1] > 1e-12 && p.b[i] / a[1] > 0) my = Math.max(my, p.b[i] / a[1]); });
+  if (mx <= 0) mx = 5; if (my <= 0) my = 5;
+  const unb = region2D(p, mx * 1.35 + 1, my * 1.35 + 1).unbounded;
+  const X0 = mx * (unb ? 1.6 : 1.3) + 0.5, Y0 = my * (unb ? 1.6 : 1.3) + 0.5;
+  const sxStep = niceStep(X0 / 8), syStep = niceStep(Y0 / 8);
+  const X = Math.ceil(X0 / sxStep) * sxStep, Y = Math.ceil(Y0 / syStep) * syStep;
+  const reg = region2D(p, X, Y);
+  const W = 720, H = 540, ml = 58, mr = 24, mt = 20, mb = 50;
+  const sx = x => ml + x / X * (W - ml - mr), sy = y => H - mb - y / Y * (H - mb - mt);
+  const P = q => `${sx(q[0]).toFixed(1)},${sy(q[1]).toFixed(1)}`;
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Região viável, curvas de nível e solução ótima">`;
+  s += `<defs><clipPath id="plotclip"><rect x="${ml}" y="${mt}" width="${W - ml - mr}" height="${H - mt - mb}"/></clipPath>
+  <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--opt)"/></marker></defs>`;
+  // grade e eixos
+  for (let x = 0; x <= X + 1e-9; x += sxStep) s += `<line x1="${sx(x)}" y1="${sy(0)}" x2="${sx(x)}" y2="${sy(Y)}" stroke="var(--grid)"/><text x="${sx(x)}" y="${sy(0) + 18}" font-size="12" text-anchor="middle" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${f(x)}</text>`;
+  for (let y = 0; y <= Y + 1e-9; y += syStep) s += `<line x1="${sx(0)}" y1="${sy(y)}" x2="${sx(X)}" y2="${sy(y)}" stroke="var(--grid)"/><text x="${sx(0) - 8}" y="${sy(y) + 4}" font-size="12" text-anchor="end" fill="var(--muted)" font-family="IBM Plex Mono,monospace">${f(y)}</text>`;
+  s += `<line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(X)}" y2="${sy(0)}" stroke="var(--ink)"/><line x1="${sx(0)}" y1="${sy(0)}" x2="${sx(0)}" y2="${sy(Y)}" stroke="var(--ink)"/>`;
+  s += `<text x="${sx(X) - 4}" y="${H - 10}" font-size="14" text-anchor="end" fill="var(--ink)" font-family="IBM Plex Mono,monospace">x₁</text><text x="16" y="${mt + 12}" font-size="14" fill="var(--ink)" font-family="IBM Plex Mono,monospace">x₂</text>`;
+  s += `<g clip-path="url(#plotclip)">`;
+  // região
+  if (layers.region) {
+    if (reg.poly.length >= 3) s += `<polygon points="${reg.poly.map(P).join(' ')}" fill="var(--region)" stroke="var(--accent)" stroke-width="2"/>`;
+    else if (reg.poly.length === 2) s += `<line x1="${sx(reg.poly[0][0])}" y1="${sy(reg.poly[0][1])}" x2="${sx(reg.poly[1][0])}" y2="${sy(reg.poly[1][1])}" stroke="var(--accent)" stroke-width="7" stroke-linecap="round" opacity=".55"/>`;
+  }
+  // restrições
+  const colors = ['--c1', '--c2', '--c3', '--c4', '--c5', '--c6', '--c7', '--c8'];
+  if (layers.cons) p.A.forEach((a, i) => {
+    const seg = clipLine(a[0], a[1], p.b[i], X, Y); if (!seg) return;
+    s += `<line x1="${sx(seg[0][0])}" y1="${sy(seg[0][1])}" x2="${sx(seg[1][0])}" y2="${sy(seg[1][1])}" stroke="var(${colors[i % 8]})" stroke-width="2"${p.ops[i] === '=' ? '' : ''}/>`;
+    const lab = seg[0][1] > seg[1][1] ? seg[0] : seg[1];
+    s += `<text x="${Math.min(sx(lab[0]) + 6, W - mr - 24)}" y="${Math.max(sy(lab[1]) + 14, mt + 14)}" font-size="12" font-weight="600" fill="var(${colors[i % 8]})" font-family="IBM Plex Mono,monospace">R${i + 1}</text>`;
+  });
+  // curvas de nível
+  if (layers.level && reg.vertices.length) {
+    const zopt = res.status === 'optimal' ? res.z : null;
+    const zc = [0, p.c[0] * X, p.c[1] * Y, p.c[0] * X + p.c[1] * Y];
+    const span = Math.max(...zc) - Math.min(...zc);
+    const step = span > 0 ? niceStep(span / 8) : 1;
+    const base = zopt !== null ? zopt : Math.round(objVal(p, reg.vertices[0]) / step) * step;
+    const levels = [];
+    for (let i = -4; i <= 4; i++) if (i !== 0 || zopt === null) levels.push(base + i * step);
+    levels.forEach(k => {
+      const seg = clipLine(p.c[0], p.c[1], k, X, Y); if (!seg) return;
+      s += `<line x1="${sx(seg[0][0])}" y1="${sy(seg[0][1])}" x2="${sx(seg[1][0])}" y2="${sy(seg[1][1])}" stroke="var(--muted)" stroke-width="1.1" stroke-dasharray="6 5" opacity=".8"/>`;
+      const q = seg[0][1] >= seg[1][1] ? seg[0] : seg[1];
+      s += `<text x="${Math.min(sx(q[0]) + 4, W - mr - 60)}" y="${Math.max(sy(q[1]) + 12, mt + 12)}" font-size="11" fill="var(--muted)" font-family="IBM Plex Mono,monospace">Z=${f(k)}</text>`;
+    });
+    if (zopt !== null) {
+      const seg = clipLine(p.c[0], p.c[1], zopt, X, Y);
+      if (seg) s += `<line x1="${sx(seg[0][0])}" y1="${sy(seg[0][1])}" x2="${sx(seg[1][0])}" y2="${sy(seg[1][1])}" stroke="var(--opt)" stroke-width="2.4" stroke-dasharray="10 4"/>`;
+      // direção de melhoria
+      const dir = [p.c[0] * (p.type === 'max' ? 1 : -1), p.c[1] * (p.type === 'max' ? 1 : -1)];
+      const dpx = [dir[0] / X * (W - ml - mr), -dir[1] / Y * (H - mt - mb)];
+      const L = Math.hypot(dpx[0], dpx[1]);
+      if (L > 0) {
+        const c0 = reg.poly.length ? [reg.poly.reduce((s2, q) => s2 + q[0], 0) / reg.poly.length, reg.poly.reduce((s2, q) => s2 + q[1], 0) / reg.poly.length] : res.x;
+        const x1 = sx(c0[0]), y1 = sy(c0[1]);
+        s += `<line x1="${x1}" y1="${y1}" x2="${x1 + dpx[0] / L * 55}" y2="${y1 + dpx[1] / L * 55}" stroke="var(--opt)" stroke-width="2" marker-end="url(#arr)"/><text x="${x1 + dpx[0] / L * 60 + 4}" y="${y1 + dpx[1] / L * 60}" font-size="11" fill="var(--opt)" font-family="IBM Plex Sans,sans-serif">melhora Z</text>`;
+      }
+    }
+  }
+  // pontos inteiros
+  const intTies = [];
+  if (layers.ints && (Math.floor(X) + 1) * (Math.floor(Y) + 1) <= 4000) {
+    for (let i = 0; i <= Math.floor(X); i++) for (let j = 0; j <= Math.floor(Y); j++) {
+      const q = [i, j];
+      if (isFeasible(p, q)) {
+        s += `<circle cx="${sx(i)}" cy="${sy(j)}" r="3.2" fill="var(--int)"><title>(${i}; ${j}) Z = ${f(objVal(p, q))}</title></circle>`;
+        if (bb && bb.best && Math.abs(objVal(p, q) - bb.best.z) < 1e-7) intTies.push(q);
+      } else s += `<circle cx="${sx(i)}" cy="${sy(j)}" r="1.2" fill="var(--muted)" opacity=".45"/>`;
+    }
+  }
+  s += `</g>`;
+  // vértices
+  if (layers.verts) reg.vertices.forEach(v => {
+    const isOpt = res.status === 'optimal' && [res.x].concat(res.alternatives.map(a => a.x)).some(q => Math.abs(q[0] - v[0]) < 1e-7 && Math.abs(q[1] - v[1]) < 1e-7);
+    s += `<circle cx="${sx(v[0])}" cy="${sy(v[1])}" r="4.5" fill="var(--panel)" stroke="var(--accent)" stroke-width="2"><title>Vértice ${pt(v)}: Z = ${f(objVal(p, v))}</title></circle>`;
+    if (!isOpt) s += `<text x="${sx(v[0]) + 7}" y="${sy(v[1]) - 7}" font-size="11" fill="var(--ink)" font-family="IBM Plex Mono,monospace">${pt(v)}</text>`;
+  });
+  // caminho percorrido pelo Simplex (solução básica de cada quadro)
+  if (layers.path) {
+    const path = simplexPath(res);
+    if (path.length > 1) {
+      s += `<polyline points="${path.map(q => P(q.x)).join(' ')}" fill="none" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="3 4" opacity=".75"/>`;
+      path.forEach((q, k) => {
+        const cx = sx(q.x[0]), cy = sy(q.x[1]);
+        const dup = path.slice(0, k).filter(o => Math.abs(o.x[0] - q.x[0]) < 1e-7 && Math.abs(o.x[1] - q.x[1]) < 1e-7).length;
+        s += `<circle cx="${cx}" cy="${cy}" r="8" fill="var(--ink)" opacity=".85"><title>Quadro ${q.k}: ${pt(q.x)}${q.feasible ? '' : ' (fora da região: base com artificial)'}</title></circle>`;
+        s += `<text x="${cx + dup * 14}" y="${cy + 4}" font-size="10" font-weight="700" text-anchor="middle" fill="var(--panel)" font-family="IBM Plex Mono,monospace">${dup ? '' : q.k}</text>`;
+        if (dup) s += `<text x="${cx + 12 + (dup - 1) * 12}" y="${cy - 8}" font-size="10" font-weight="700" fill="var(--ink)" font-family="IBM Plex Mono,monospace">${q.k}</text>`;
+      });
+    }
+  }
+  // ótimo contínuo e alternativos
+  if (res.status === 'optimal') {
+    res.alternatives.forEach(a => s += `<line x1="${sx(res.x[0])}" y1="${sy(res.x[1])}" x2="${sx(a.x[0])}" y2="${sy(a.x[1])}" stroke="var(--opt)" stroke-width="7" stroke-linecap="round" opacity=".75"/>`);
+    [res.x].concat(res.alternatives.map(a => a.x)).forEach((q, k) => {
+      const cx = sx(q[0]), cy = sy(q[1]);
+      s += `<path d="M${cx},${cy - 10}L${cx + 10},${cy}L${cx},${cy + 10}L${cx - 10},${cy}z" fill="var(--opt)" stroke="var(--panel)" stroke-width="1.5"><title>Ótimo ${pt(q)}: Z = ${f(res.z)}</title></path>`;
+      s += `<text x="${cx + 13}" y="${cy + 18}" font-size="12" font-weight="600" fill="var(--opt)" font-family="IBM Plex Sans,sans-serif">${k === 0 ? 'Ótimo' : 'Ótimo alternativo'} ${pt(q)}</text>`;
+    });
+  }
+  // ótimo inteiro
+  if (layers.ints && bb && bb.best) {
+    const ties = intTies.length ? intTies : [bb.best.x];
+    ties.forEach(q => s += `<circle cx="${sx(q[0])}" cy="${sy(q[1])}" r="9" fill="none" stroke="var(--int)" stroke-width="2.6"><title>Ótimo inteiro ${pt(q)}: Z = ${f(bb.best.z)}</title></circle>`);
+    const q = bb.best.x;
+    const left = sx(q[0]) - ml > 170;
+    s += `<text x="${sx(q[0]) + (left ? -12 : 14)}" y="${sy(q[1]) - 14}" font-size="12" font-weight="600" text-anchor="${left ? 'end' : 'start'}" fill="var(--int)" font-family="IBM Plex Sans,sans-serif">Ótimo inteiro ${pt(q)}</text>`;
+  }
+  // arredondamento
+  if (layers.round && ro) {
+    const q = ro.nearest, col = ro.nearestFeasible ? 'var(--good)' : 'var(--bad)';
+    const cx = sx(q[0]), cy = sy(q[1]);
+    s += `<path d="M${cx - 7},${cy - 7}L${cx + 7},${cy + 7}M${cx + 7},${cy - 7}L${cx - 7},${cy + 7}" stroke="${col}" stroke-width="3"><title>Arredondado ${pt(q)} ${ro.nearestFeasible ? 'viável' : 'inviável'}</title></path>`;
+    s += `<text x="${cx + 10}" y="${cy - 8}" font-size="11" fill="${col}" font-family="IBM Plex Sans,sans-serif">Arredondado ${ro.nearestFeasible ? '' : '(inviável)'}</text>`;
+  }
+  s += '</svg>';
+
+  let h = '<div class="layers" id="layers">' + [['region', 'Região viável'], ['cons', 'Restrições'], ['level', 'Curvas de nível'], ['verts', 'Vértices'], ['ints', 'Pontos inteiros'], ['round', 'Arredondamento'], ['path', 'Caminho do Simplex']]
+    .map(([k, l]) => `<label><input type="checkbox" id="ly_${k}" data-k="${k}" ${layers[k] ? 'checked' : ''}> ${l}</label>`).join('') + '</div>';
+  h += `<div class="plotbox">${s}</div>`;
+  h += '<div class="legend">' + p.A.map((a, i) => `<span><i class="sw" style="background:var(${colors[i % 8]})"></i>R${i + 1}: ${esc(linTxt(a, ['x₁', 'x₂']))} ${opTxt(p.ops[i])} ${f(p.b[i])}</span>`).join('') + '</div>';
+  h += `<div class="legend"><span><i class="sw" style="background:var(--accent);height:10px;opacity:.5"></i>Região viável</span><span><i class="sw" style="background:var(--muted)"></i>Curvas de nível (Z constante)</span><span><i class="sw" style="background:var(--opt)"></i>Curva ótima e ótimo</span><span><i class="sw" style="background:var(--int)"></i>Pontos inteiros viáveis e ótimo inteiro</span><span><i class="sw" style="background:var(--ink)"></i>Caminho do Simplex (nº do quadro)</span></div>`;
+  if (layers.path) {
+    const path = simplexPath(res);
+    h += `<h3>Caminho do Simplex</h3><p>Cada quadro do Simplex corresponde a uma solução básica, que é um ponto no gráfico. Os círculos numerados mostram o caminho que o algoritmo percorreu, do quadro 0 ao quadro final, ligando a forma tabular ao método gráfico.${path.some(q => !q.feasible) ? ' Pontos fora da região viável aparecem enquanto alguma variável artificial ainda está na base (método do Big M).' : ''}</p>` +
+      '<div class="scroll"><table class="tab"><thead><tr><th>Quadro</th><th>x₁</th><th>x₂</th><th>Z</th><th>Viável no problema original?</th></tr></thead><tbody>' +
+      path.map(q => `<tr><td class="base">${q.k}</td><td>${f(q.x[0])}</td><td>${f(q.x[1])}</td><td>${f(objVal(p, q.x))}</td><td style="text-align:center">${q.feasible ? '<span class="pill ok">sim</span>' : '<span class="pill bad">não</span>'}</td></tr>`).join('') + '</tbody></table></div>';
+  }
+  if (res.status === 'optimal') {
+    h += `<h3>Leitura gráfica</h3><p>A curva de nível tracejada em âmbar, ${esc(linTxt(p.c, ['x₁', 'x₂']))} = ${f(res.z)}, é a última que ainda toca a região viável quando deslocada no sentido da seta. Ela toca ${res.alternatives.length ? 'todo um segmento da fronteira, por isso há infinitas soluções ótimas' : 'o vértice ' + pt(res.x)}.`;
+    if (reg.poly.length === 2) h += ' Como há uma restrição de igualdade, a região viável é um segmento de reta.';
+    h += '</p>';
+    h += '<h3>Vértices da região viável</h3><div class="scroll"><table class="tab"><thead><tr><th>Vértice</th><th>x₁</th><th>x₂</th><th>Z</th></tr></thead><tbody>' +
+      reg.vertices.map((v, i) => { const z = objVal(p, v), o = Math.abs(z - res.z) < 1e-7; return `<tr><td class="base">${o ? '★ ' : ''}V${i + 1}</td><td>${f(v[0])}</td><td>${f(v[1])}</td><td>${f(z)}</td></tr>`; }).join('') + '</tbody></table></div>';
+    if (intTies.length > 1) h += `<p><b>Soluções inteiras ótimas múltiplas:</b> ${intTies.map(pt).join(', ')} têm o mesmo Z = ${f(bb.best.z)}.</p>`;
+  } else if (res.status === 'infeasible') h += '<p>Não existe ponto que satisfaça todas as restrições ao mesmo tempo, por isso não há região viável desenhada.</p>';
+  else if (res.status === 'unbounded') h += '<p>A região viável é ilimitada no sentido de melhoria de Z: a curva de nível pode ser deslocada indefinidamente.</p>';
+  return h;
+}
+
+/* ---------- Solução inteira ---------- */
+function renderInteira() {
+  const { p, res, bb, ro } = last;
+  if (res.status !== 'optimal') return '<p>A solução inteira depende de o PL relaxado ter ótimo. Este modelo está ' + (res.status === 'infeasible' ? 'inviável.' : 'ilimitado.') + '</p>';
+  const names = p.c.map((_, j) => vn(p, j));
+  let h = '<div class="cards">';
+  h += `<div class="card"><span class="lbl">PL contínuo</span><span class="big">Z = ${f(res.z)}</span><span class="mono">${pt(res.x)}</span></div>`;
+  h += `<div class="card"><span class="lbl">Ótimo inteiro (B&amp;B)</span>${bb.best ? `<span class="big">Z = ${f(bb.best.z)}</span><span class="mono">${pt(bb.best.x)}</span>` : (bb.truncated ? '<span class="pill warn">Não encontrada no limite de busca</span>' : '<span class="pill bad">Sem solução inteira viável</span>')}</div>`;
+  h += `<div class="card"><span class="lbl">Arredondamento simples</span><span class="big">${pt(ro.nearest)}</span>${ro.nearestFeasible ? `<span class="pill ok">viável · Z = ${f(ro.nearestZ)}</span>` : '<span class="pill bad">inviável</span>'}</div>`;
+  h += '</div>';
+  if (bb.best) {
+    const gap = Math.abs(res.z - bb.best.z);
+    h += `<p class="note">Diferença entre o ótimo contínuo e o inteiro: ${f(gap)}${Math.abs(res.z) > 1e-9 ? ` (${f(gap / Math.abs(res.z) * 100)}%)` : ''}.${ro.best && Math.abs(ro.best.z - bb.best.z) > 1e-7 ? ' O melhor arredondamento viável é pior que o ótimo inteiro, o que mostra por que arredondar não basta.' : ''}</p>`;
+  }
+  h += `<h3>Arredondamento: todas as combinações de piso e teto</h3><div class="scroll"><table class="tab"><thead><tr>${names.map(n => `<th>${sub(n)}</th>`).join('')}<th>Viável?</th><th>Z</th></tr></thead><tbody>` +
+    ro.combos.map(c => `<tr><td>${c.x.map(f).join('</td><td>')}</td><td>${c.feasible ? '<span class="pill ok">sim</span>' : '<span class="pill bad">não</span>'}</td><td>${c.feasible ? f(c.z) : '—'}</td></tr>`).join('') + '</tbody></table></div>';
+  h += ro.best ? `<p>Melhor arredondamento viável: <b class="mono">${pt(ro.best.x)}</b>, Z = ${f(ro.best.z)}.</p>` : '<p>Nenhuma combinação de piso e teto é viável.</p>';
+  h += `<h3>Árvore do Branch and Bound</h3><p class="note">Cada nó resolve um PL com o Simplex. Uma variável fracionária x gera dois ramos: x ≤ ⌊x⌋ e x ≥ ⌈x⌉. Nós inviáveis ou que não podem superar a melhor inteira são podados.${bb.truncated ? (bb.timeout ? ' Busca interrompida no limite de 2 segundos: a melhor inteira encontrada não tem garantia de ser ótima.' : ' Busca interrompida no limite de nós: a melhor inteira encontrada não tem garantia de ser ótima.') : ''}${bb.gcd ? ' O teste do MDC provou, sem ramificar, que não há solução inteira.' : ''}</p><ul class="tree">` +
+    bb.nodes.map(nd => `<li class="${nd.kind}" style="margin-left:${Math.min(nd.depth, 8) * 18}px"><span class="nid">Nó ${nd.id}${nd.parent !== null ? ' ← ' + nd.parent : ''}</span> · <b>${esc(nd.label)}</b><br>${nd.status === 'optimal' ? `<span class="mono">${pt(nd.x)} · Z = ${f(nd.z)}</span> · ` : ''}${esc(nd.result)}${nd.kind === 'best' ? ' <span class="pill int">ótimo inteiro</span>' : ''}</li>`).join('') + '</ul>';
+  return h;
+}
+
+/* ---------- Dual ---------- */
+function renderDual() {
+  const { p, res, D, dres } = last;
+  const d = D.dual, names = p.c.map((_, j) => vn(p, j));
+  let h = `<p>Para montar o dual, o primal (${p.type === 'max' ? 'Max' : 'Min'}) é escrito na forma canônica, com todas as restrições do tipo ${opTxt(D.canonOp)}. Cada restrição canônica gera uma variável dual y ≥ 0; cada variável primal gera uma restrição dual.</p>`;
+  h += `<div class="scroll"><table class="tab"><thead><tr><th>Primal</th><th>Ajuste</th><th>Restrição canônica</th><th>Variável dual</th></tr></thead><tbody>` +
+    D.rows.map(r => `<tr><td class="base">R${r.src + 1}</td><td style="text-align:left">${esc(r.how)}</td><td style="text-align:left">${esc(linTxt(r.a, names))} ${opTxt(D.canonOp)} ${f(r.b)}</td><td class="base">${sub(r.name)}</td></tr>`).join('') + '</tbody></table></div>';
+  h += `<h3>Modelo dual</h3><div class="math">${esc(modelTxt(Object.assign({}, d, { c: d.c })).replace('Z =', 'W ='))}</div>`;
+  h += `<h3>Quadros Simplex do dual</h3>` + iterationsHTML(dres);
+  if (dres.status === 'optimal') {
+    h += `<h3>Resultado</h3><div class="cards"><div class="card"><span class="lbl">Ótimo dual</span><span class="big">W* = ${f(dres.z)}</span><span class="mono">${d.varNames.map((n, j) => `${sub(n)} = ${f(dres.x[j])}`).join('<br>')}</span></div>`;
+    if (res.status === 'optimal') h += `<div class="card"><span class="lbl">Comparação</span><span class="big">Z* = ${f(res.z)}</span>${Math.abs(res.z - dres.z) < 1e-6 ? '<span class="pill ok">Z* = W*: dualidade forte</span>' : '<span class="pill bad">Z* ≠ W*</span>'}</div>`;
+    h += '</div>';
+    // preços-sombra das restrições originais
+    const price = p.A.map((_, i) => {
+      let v = 0;
+      D.rows.forEach((r, k) => { if (r.src !== i) return; const y = dres.x[k]; v += (r.how.startsWith('mantida') || r.how.includes('parte 1')) ? y : -y; });
+      return v;
+    });
+    h += `<h3>Preços-sombra das restrições originais</h3><p class="note">Quanto Z* varia para cada unidade a mais no lado direito da restrição (válido enquanto a base ótima não muda). Para igualdades, y = y′ − y″.</p><div class="scroll"><table class="tab"><thead><tr><th>Restrição</th><th>LD</th><th>Preço-sombra</th></tr></thead><tbody>` +
+      p.A.map((_, i) => `<tr><td class="base">R${i + 1} (${opTxt(p.ops[i])})</td><td>${f(p.b[i])}</td><td>${f(price[i])}</td></tr>`).join('') + '</tbody></table></div>';
+  } else {
+    h += `<p>${statusPill(dres.status)} Pela teoria da dualidade: primal ilimitado implica dual inviável, e primal inviável implica dual inviável ou ilimitado.</p>`;
+  }
+  return h;
+}
+
+/* ---------- Saída ---------- */
+function renderOut() {
+  document.querySelectorAll('#tabs button').forEach(b => b.setAttribute('aria-selected', b.dataset.tab === tab));
+  if (!last) { $('#out').innerHTML = $('#err').textContent ? '<p class="note">Corrija o valor indicado e clique em Resolver.</p>' : ''; return; }
+  let h = '';
+  if (tab === 'resumo') h = renderResumo();
+  if (tab === 'quadros') h = `<p class="note">Coluna em âmbar: variável que entra. Linha em violeta: variável que sai. Célula com contorno: elemento pivô.</p>` + stepBar(last.res) +
+    (stepIdx === null ? iterationsHTML(last.res) : stepHTML(last.res, stepIdx)) +
+    (stepIdx === null && last.res.alternatives.length ? `<h3>Quadro da solução ótima alternativa</h3><p class="note">Entra ${sub(last.res.alternatives[0].enterName)}, que tinha coeficiente zero na linha Z do quadro ótimo.</p>` + tableauHTML(last.res.alternatives[0].before, last.res.tb) + tableauHTML(last.res.alternatives[0].after, last.res.tb) : '');
+  if (tab === 'grafico') h = renderGrafico();
+  if (tab === 'inteira') h = renderInteira();
+  if (tab === 'dual') h = renderDual();
+  $('#out').innerHTML = `<div class="tabpanel">${h}</div>`;
+  const ly = $('#layers');
+  if (ly) ly.querySelectorAll('input').forEach(el => el.onchange = () => { layers[el.dataset.k] = el.checked; renderOut(); });
+  document.querySelectorAll('[data-step]').forEach(b => b.onclick = () => {
+    const N = last.res.iters.length, a = b.dataset.step;
+    if (a === 'all') stepIdx = null;
+    else if (a === 'start') stepIdx = 0;
+    else if (a === 'prev') stepIdx = Math.max(0, (stepIdx ?? 0) - 1);
+    else if (a === 'next') stepIdx = Math.min(N - 1, (stepIdx ?? -1) + 1);
+    renderOut();
+  });
+}
+
+/* ---------- Caminho do Simplex e modo passo a passo ---------- */
+function simplexPath(res) {
+  const n = res.tb.n;
+  return res.iters.map((it, k) => {
+    const x = new Array(n).fill(0);
+    it.basis.forEach((j, i) => { if (j < n) x[j] = it.T[i].b; });
+    return { k, x, feasible: isFeasible(last.p, x, 1e-7) };
+  });
+}
+function stepBar(res) {
+  const N = res.iters.length;
+  const lbl = stepIdx === null ? `Mostrando os ${N} quadros` : `Quadro ${stepIdx} de ${N - 1}`;
+  return `<div class="stepbar" role="group" aria-label="Navegação pelos quadros">
+    <button class="btn ghost sm" data-step="${stepIdx === null ? 'start' : 'prev'}" ${stepIdx === 0 ? 'disabled' : ''}>${stepIdx === null ? 'Passo a passo' : '◀ Anterior'}</button>
+    ${stepIdx === null ? '' : `<button class="btn sm" data-step="next" ${stepIdx === N - 1 ? 'disabled' : ''}>Próximo ▶</button><button class="btn ghost sm" data-step="all">Mostrar todos</button>`}
+    <span class="steplbl">${lbl}</span></div>`;
+}
+function pivotOps(it, tb) {
+  if (it.enter === null || it.leave === null) return '';
+  const cols = tb.cols, r = it.leave, k = it.enter, pv = it.T[r].a[k];
+  const zl = tb.sgn < 0 ? '−Z' : 'Z';
+  const name = i => cols[it.basis[i]].name;
+  let ops = [`Nova linha ${cols[k].name} (antes ${name(r)}) = linha ${name(r)} ÷ ${f(pv)}`];
+  const zf = mc(it.zm[k], it.zc[k]);
+  ops.push(`Nova linha ${zl} = linha ${zl} − (${zf}) × nova linha ${cols[k].name}`);
+  it.T.forEach((row, i) => { if (i !== r && Math.abs(row.a[k]) > 1e-12) ops.push(`Nova linha ${name(i)} = linha ${name(i)} − (${f(row.a[k])}) × nova linha ${cols[k].name}`); });
+  return ops.join('\n');
+}
+function stepHTML(res, k) {
+  const tb = res.tb, it = res.iters[k];
+  let h = `<div class="iter"><p class="cap">${iterCaption(it, tb, k, k === res.iters.length - 1, res.status)}</p>${tableauHTML(it, tb)}</div>`;
+  if (it.enter !== null && it.leave !== null) {
+    h += `<h3>Operações elementares deste passo</h3><div class="math">${esc(pivotOps(it, tb))}</div>`;
+    const ratios = it.ratios.map((q, i) => q === null ? `${tb.cols[it.basis[i]].name}: coluna ≤ 0, não entra no teste` : `${tb.cols[it.basis[i]].name}: ${f(it.T[i].b)} ÷ ${f(it.T[i].a[it.enter])} = ${f(q)}`).join('\n');
+    h += `<h3>Teste da razão mínima</h3><div class="math">${esc(ratios)}</div>`;
+  }
+  const x = simplexPath(res)[k];
+  h += `<p class="note">Solução básica deste quadro: ${tb.cols.slice(0, tb.n).map((c, j) => `${c.name} = ${f(x.x[j])}`).join(', ')}${x.feasible ? '' : ' (ainda fora da região viável)'}.</p>`;
+  return h;
+}
+
+function reportText() {
+  if (!last) return '';
+  const { p, res, bb, ro, dres } = last;
+  let t = 'DR. PIVÔ — RELATÓRIO\n\n' + modelTxt(p) + '\n\nSituação: ' + ({ optimal: 'ótima', infeasible: 'inviável', unbounded: 'ilimitada', maxiter: 'limite de iterações' }[res.status]) + '\n';
+  if (res.status === 'optimal') {
+    t += `Solução ótima: ${pt(res.x)}  Z* = ${f(res.z)}\n`;
+    res.alternatives.forEach(a => t += `Ótimo alternativo: ${pt(a.x)}\n`);
+    if (bb.best) t += `Ótimo inteiro (Branch and Bound): ${pt(bb.best.x)}  Z = ${f(bb.best.z)}\n`;
+    t += `Arredondamento simples: ${pt(ro.nearest)} (${ro.nearestFeasible ? 'viável' : 'inviável'})\n`;
+    if (ro.best) t += `Melhor arredondamento viável: ${pt(ro.best.x)}  Z = ${f(ro.best.z)}\n`;
+    if (dres.status === 'optimal') t += `Dual: W* = ${f(dres.z)}\n`;
+  }
+  return t;
+}
+function copyReport() {
+  const t = reportText(), btn = $('#copy');
+  const done = ok => { btn.textContent = ok ? 'Relatório copiado' : 'Selecione e copie abaixo'; setTimeout(() => btn.textContent = 'Copiar relatório', 1800); if (!ok) $('#err').innerHTML = `<div class="math" style="color:var(--ink)">${esc(t)}</div>`; };
+  try { navigator.clipboard.writeText(t).then(() => done(true), () => done(false)); } catch (e) { done(false); }
+}
+
+initEditor(); renderEditor(); solveAll();
+</script>
+
+</body>
+</html>
