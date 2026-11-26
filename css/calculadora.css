@@ -1,0 +1,55 @@
+/* Dr. Pivô: calculadora. Só consome os tokens de estilo.css. */
+
+.modelo-cabecalho h1 { font-size: var(--t4); font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; margin-bottom: var(--e2); }
+
+/* ---------- Editor: formulário aberto ou resumo do modelo */
+.editor { align-self: stretch; max-width: 60rem; width: 100%; }
+.editor.editor-fechado { max-width: none; }
+.editor-resumido { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: var(--e3) var(--e5); }
+.editor-resumido[hidden] { display: none; }
+.editor-resumido pre.matematica { flex: 1 1 22rem; min-width: 0; margin: 0; }
+.editor-topo[hidden] { display: none; }
+form#modelo[hidden] { display: none; }
+.vazio { padding: var(--e5); border: 1px dashed var(--borda); border-radius: var(--raio); max-width: none; }
+.vazio[hidden] { display: none; }
+
+/* ---------- Abas: botões com setas do teclado */
+.abas { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: thin; }
+.abas button { flex: 0 0 auto; padding: var(--e3) var(--e4); margin-bottom: -1px; background: none; border: 0; border-bottom: 3px solid transparent; color: var(--suave); font: 600 var(--t0) var(--fonte); cursor: pointer; border-radius: 0; transition: color var(--dur-1) var(--ease), border-color var(--dur-1) var(--ease); }
+.abas button:hover { color: var(--texto); border-bottom-color: var(--borda); }
+.abas button[aria-selected="true"] { color: var(--texto); border-bottom-color: var(--acento); }
+.painel[hidden] { display: none; }
+.painel h2 { margin-bottom: var(--e3); }
+
+/* ---------- Cabeça do painel do gráfico */
+.cabeca-painel { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--e2) var(--e4); margin-bottom: var(--e3); }
+.cabeca-painel h2 { margin: 0; }
+#grafico { background: var(--grafico-fundo, var(--painel)); border: 1px solid var(--borda); border-radius: var(--raio); padding: var(--e2); min-height: 20rem; margin-bottom: var(--e2); }
+
+/* ---------- Passo a passo */
+.passos-barra .passos-trilha { flex: 1 0 100%; }
+.passo-frase { min-height: 0; }
+.passos .passo-frase { min-height: 3em; padding: var(--e3) var(--e4); background: var(--painel-2); border: 1px solid var(--borda); border-radius: var(--raio); max-width: none; }
+.quadro .passo-frase { margin: 0 0 var(--e2); font-size: var(--t0); min-height: 0; }
+
+/* ---------- Listas recolhíveis: todos os quadros, vértices */
+.todos { margin: var(--e5) 0 var(--e4); border: 1px solid var(--borda); border-radius: var(--raio); background: var(--painel); }
+.todos > summary { cursor: pointer; padding: var(--e3) var(--e4); font-weight: 600; }
+.todos[open] > summary { border-bottom: 1px solid var(--borda); }
+.todos > :not(summary) { margin: var(--e4); }
+.todos > .quadro:last-child { margin-bottom: var(--e4); }
+
+.resumo dd .valor { display: block; }
+.arvore .no { overflow-wrap: anywhere; }
+
+@media (max-width: 640px) {
+  .modelo-cabecalho h1 { font-size: var(--t3); }
+  .abas button { padding: var(--e3); }
+  .passos-barra .botao { flex: 1 1 auto; }
+  .passos-barra .contador { flex: 1 0 100%; order: -1; }
+}
+@media (prefers-reduced-motion: reduce) { .abas button { transition: none; } }
+
+/* ---------- Etiquetas e selos com respiro de pelo menos 8px em volta do texto */
+.chip, .selo { padding: var(--e2) var(--e3); line-height: 1.2; }
+.segmento span { padding: var(--e2) var(--e4); }

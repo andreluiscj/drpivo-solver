@@ -18,3 +18,11 @@ legacy/testes/hard_res.json
 legacy/testes/fails.json
 .phpunit.result.cache
 .servidor.log
+
+# Arquivos e configurações locais
+.claude/
+.impeccable/
+.vscode/
+graphify-out/
+testes/
+data-controle/

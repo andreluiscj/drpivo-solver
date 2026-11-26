@@ -1,0 +1,59 @@
+/* ---------- Dr. Pivô: composição da página inicial. Só consome os tokens de estilo.css. */
+:root { --papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0v32' fill='none' stroke='%230a5c63' stroke-opacity='.09' stroke-width='1'/%3E%3C/svg%3E"); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0v32' fill='none' stroke='%234fc1b3' stroke-opacity='.1' stroke-width='1'/%3E%3C/svg%3E"); } }
+:root[data-theme="dark"] { --papel: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'%3E%3Cpath d='M32 0H0v32' fill='none' stroke='%234fc1b3' stroke-opacity='.1' stroke-width='1'/%3E%3C/svg%3E"); }
+
+/* ---------- Herói: texto à esquerda, gráfico real à direita, quadro do Simplex sobreposto */
+.heroi { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--e7); align-items: center; max-width: none; padding: var(--e8) max(var(--e5), calc((100% - var(--largura)) / 2 + var(--e5))) calc(var(--e8) + var(--e6)); background-color: var(--fundo); background-image: var(--papel); background-size: 32px 32px; border-bottom: 1px solid var(--borda); }
+.heroi-texto h1 { max-width: 13ch; }
+.chamada { margin: var(--e5) 0 var(--e6); font-size: var(--t2); line-height: 1.45; color: var(--suave); max-width: 40ch; }
+.acoes-heroi { display: flex; flex-wrap: wrap; gap: var(--e3); }
+.acoes-heroi .botao { min-height: 3rem; padding: 0.75rem 1.6rem; font-size: var(--t1); }
+.heroi-visual { position: relative; min-width: 0; padding-bottom: 8rem; }
+.heroi-grafico { margin: 0; background: var(--painel); border: 1px solid var(--borda); border-radius: var(--raio); box-shadow: var(--sombra-2); padding: var(--e3); }
+#previa-grafico { min-height: 18rem; display: grid; align-items: center; }
+.heroi-grafico figcaption { margin: var(--e2) var(--e1) 0; font-size: var(--t-1); color: var(--suave); }
+.heroi-quadro { position: absolute; right: calc(var(--e5) * -1); bottom: 0; margin: 0; max-width: min(26rem, 88%); background: var(--painel); border-radius: var(--raio); box-shadow: var(--sombra-2); }
+.heroi-quadro .rolagem { box-shadow: none; }
+.heroi-quadro .quadro-tabela { font-size: var(--t-1); }
+.heroi-quadro .quadro-tabela th, .heroi-quadro .quadro-tabela td { padding: var(--e2) 0.65rem; }
+.heroi-quadro figcaption, .heroi-quadro .legenda-quadro { padding: var(--e2) var(--e3); margin: 0; font-size: var(--t-1); color: var(--suave); font-weight: 400; }
+@media (max-width: 1100px) { .heroi { gap: var(--e6); } .heroi-quadro { right: 0; } }
+@media (max-width: 900px) {
+  .heroi { grid-template-columns: minmax(0, 1fr); padding-top: var(--e7); padding-bottom: var(--e7); }
+  .heroi-texto h1 { max-width: none; }
+  .heroi-visual { padding-bottom: 0; }
+  .heroi-quadro { position: static; max-width: none; margin-top: var(--e4); }
+}
+@media (max-width: 640px) { .heroi { padding-left: var(--e4); padding-right: var(--e4); } #previa-grafico { min-height: 14rem; } .chamada { font-size: var(--t1); } }
+
+/* ---------- Índice dos modelos: lista com filetes, não grade de cartões */
+.indice-modelos { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--e7); align-items: start; }
+.indice-modelos > :first-child { position: sticky; top: calc(var(--altura-topo) + var(--e5)); }
+.indice { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--texto); }
+.indice-item { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; gap: var(--e1) var(--e4); padding: var(--e4) var(--e3); border-bottom: 1px solid var(--borda); color: var(--texto); text-decoration: none; transition: background var(--dur-2) var(--ease), padding var(--dur-2) var(--ease); }
+.indice-item:hover { background: var(--painel-2); padding-left: var(--e4); }
+.indice-item::after { content: "Abrir"; grid-row: 1; grid-column: 2; font-size: var(--t-1); font-weight: 600; color: var(--acento); }
+.indice-nome { font: 600 var(--t1) var(--titulo); }
+.indice-chips { grid-column: 1; display: flex; flex-wrap: wrap; gap: var(--e1) var(--e2); font-size: var(--t-1); color: var(--suave); }
+@media (max-width: 900px) { .indice-modelos { grid-template-columns: minmax(0, 1fr); gap: var(--e5); } .indice-modelos > :first-child { position: static; } }
+
+/* ---------- Métodos: quatro blocos de texto sob um filete */
+.metodos-lista { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: var(--e6) var(--e6); }
+.metodos-lista li { border-top: 2px solid var(--acento); padding-top: var(--e3); }
+.metodos-lista h3 { margin: 0 0 var(--e2); font-size: var(--t1); }
+.metodos-lista p { margin: 0; color: var(--suave); }
+
+
+/* ---------- No herói a legenda completa fica na calculadora; aqui o gráfico é a prévia */
+.heroi-grafico .legenda { display: none; }
+.heroi-grafico figcaption { max-width: 52%; }
+
+/* ---------- Sem as seções de apoio, a página flui do herói para métodos, modelos e rodapé */
+body[data-pagina="inicio"] .secao + .secao { padding-top: var(--e6); }
+body[data-pagina="inicio"] .rodape { margin-top: 0; }
+
+/* ---------- A prévia do herói é estática: nada nela sugere interação */
+#previa-grafico, #previa-grafico * { cursor: default; }
+#previa-grafico { pointer-events: none; user-select: none; }
+#previa-grafico .modebar-container { display: none; }

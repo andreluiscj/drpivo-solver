@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculadora | Dr. Pivô</title>
+<meta name="description" content="Resolva um problema de programação linear e veja cada quadro do Simplex, o gráfico da região viável, a solução inteira e o dual.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/calculadora.css">
+<script src="src/tema.js"></script>
+</head>
+<body data-pagina="calculadora">
+<div id="cabecalho"></div>
+
+<main id="principal">
+  <div class="corpo">
+    <aside class="menu-lateral">
+      <nav class="menu" aria-label="Modelos prontos">
+        <details class="menu-grupo" id="grupo-modelos" open>
+          <summary>Modelos prontos</summary>
+          <ul id="lista-modelos"></ul>
+        </details>
+      </nav>
+    </aside>
+
+    <div class="pagina">
+      <header class="modelo-cabecalho">
+        <h1 id="modelo-titulo">Calculadora</h1>
+        <p class="modelo-chips" id="modelo-chips"></p>
+        <p class="observar" id="modelo-observar" hidden></p>
+      </header>
+
+      <noscript><p class="aviso erro"><strong>JavaScript desligado.</strong> A calculadora faz as contas no navegador e não funciona sem ele.</p></noscript>
+
+      <section class="editor" id="editor" aria-label="Dados do modelo">
+        <div class="editor-resumido" id="modelo-resumido" hidden>
+          <pre class="matematica" id="modelo-texto"></pre>
+          <div class="acoes-modelo">
+            <button type="button" class="botao primario" id="editar-modelo">Editar modelo</button>
+            <button type="button" class="botao secundario" id="baixar-modelo">Baixar modelo (JSON)</button>
+            <button type="button" class="botao secundario" id="exportar-excel">Exportar para Excel</button>
+          </div>
+        </div>
+        <div class="editor-topo" id="editor-topo" hidden>
+          <button type="button" class="botao secundario" id="importar-modelo">Importar modelo (JSON)</button>
+          <input type="file" id="arquivo-modelo" accept=".json,application/json" hidden aria-label="Arquivo do modelo em JSON">
+        </div>
+        <form id="modelo" novalidate></form>
+        <p class="aviso" id="aviso-arquivos" role="status" hidden></p>
+      </section>
+
+      <p class="vazio" id="vazio" hidden>Ainda não há resultado. Preencha o modelo acima e clique em Resolver, ou abra um modelo pronto no menu.</p>
+
+      <section class="resultados" id="resultados" aria-label="Resultados" hidden>
+        <p id="aviso-status" class="aviso" role="status" hidden></p>
+        <div class="abas" id="abas" role="tablist" aria-label="Resultados">
+          <button type="button" role="tab" id="tab-resumo" aria-controls="aba-resumo" data-aba="resumo" aria-selected="false" tabindex="-1">Resumo</button>
+          <button type="button" role="tab" id="tab-quadros" aria-controls="aba-quadros" data-aba="quadros" aria-selected="false" tabindex="-1">Passo a passo</button>
+          <button type="button" role="tab" id="tab-grafico" aria-controls="aba-grafico" data-aba="grafico" aria-selected="false" tabindex="-1">Gráfico</button>
+          <button type="button" role="tab" id="tab-inteira" aria-controls="aba-inteira" data-aba="inteira" aria-selected="false" tabindex="-1">Solução inteira</button>
+          <button type="button" role="tab" id="tab-dual" aria-controls="aba-dual" data-aba="dual" aria-selected="false" tabindex="-1">Dual</button>
+        </div>
+        <section role="tabpanel" class="painel" data-painel="resumo" id="aba-resumo" aria-labelledby="tab-resumo" hidden></section>
+        <section role="tabpanel" class="painel" data-painel="quadros" id="aba-quadros" aria-labelledby="tab-quadros" hidden></section>
+        <section role="tabpanel" class="painel" data-painel="grafico" id="aba-grafico" aria-labelledby="tab-grafico" hidden></section>
+        <section role="tabpanel" class="painel" data-painel="inteira" id="aba-inteira" aria-labelledby="tab-inteira" hidden></section>
+        <section role="tabpanel" class="painel" data-painel="dual" id="aba-dual" aria-labelledby="tab-dual" hidden></section>
+      </section>
+    </div>
+  </div>
+</main>
+
+<div id="rodape"></div>
+
+<script src="src/utilidades.js"></script>
+<script src="src/layout.js"></script>
+<script src="lib/plotly.min.js"></script>
+<script src="src/simplex.js"></script>
+<script src="src/dual.js"></script>
+<script src="src/inteira.js"></script>
+<script src="src/exemplos.js"></script>
+<script src="src/grafico.js"></script>
+<script src="src/modelo-json.js"></script>
+<script src="src/excel.js"></script>
+<script src="src/calculadora.js"></script>
+</body>
+</html>

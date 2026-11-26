@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dr. Pivô | Simplex passo a passo</title>
+<meta name="description" content="Resolve problemas de programação linear e mostra cada quadro do Simplex, o gráfico da região viável, a solução inteira e o dual.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/inicio.css">
+<script src="src/tema.js"></script>
+</head>
+<body data-pagina="inicio">
+<div id="cabecalho"></div>
+
+<main id="principal">
+  <section class="heroi" aria-labelledby="titulo-heroi">
+    <div class="heroi-texto">
+      <h1 id="titulo-heroi">Veja cada quadro do Simplex</h1>
+      <p class="chamada">O Dr. Pivô resolve problemas de programação linear e mostra as contas passo a passo.</p>
+      <div class="acoes-heroi">
+        <a class="botao primario" href="calculadora.html">Abrir a calculadora</a>
+        <a class="botao secundario" href="como-calculamos.html">Como calculamos</a>
+      </div>
+    </div>
+    <div class="heroi-visual">
+      <figure class="heroi-grafico">
+        <div id="previa-grafico"></div>
+        <figcaption>Modelo Wyndor, calculado agora no seu navegador.</figcaption>
+      </figure>
+      <div class="heroi-quadro" id="previa-quadro"></div>
+    </div>
+  </section>
+
+  <section class="secao">
+    <div class="container">
+      <h2 class="secao-titulo">O que ele faz</h2>
+      <p class="secao-sub">Quatro coisas, todas com o mesmo modelo digitado uma vez.</p>
+      <ol class="metodos-lista">
+        <li class="revelar">
+          <h3>Simplex passo a passo</h3>
+          <p>Cada quadro mostra a coluna que entra, a linha que sai e o pivô, com uma frase dizendo o que mudou. O Wyndor passa por <span data-n="wyndor.quadros"></span> quadros.</p>
+        </li>
+        <li class="revelar">
+          <h3>Região viável no gráfico</h3>
+          <p>Com duas variáveis, o gráfico desenha as retas, a região e o ótimo, e anima a construção. O Wyndor tem <span data-n="wyndor.vertices"></span> vértices viáveis e o ótimo está em <span data-n="wyndor.x"></span>.</p>
+        </li>
+        <li class="revelar">
+          <h3>Solução inteira</h3>
+          <p>Branch and Bound e arredondamento lado a lado. No modelo Inteira, o ótimo contínuo é <span data-n="inteira.cont"></span>, mas o melhor ponto inteiro é <span data-n="inteira.int"></span>.</p>
+        </li>
+        <li class="revelar">
+          <h3>Dual</h3>
+          <p>O dual de cada modelo, com os preços-sombra. No Wyndor o dual dá W = <span data-n="wyndor.dualz"></span>, e a segunda restrição vale <span data-n="wyndor.preco2"></span> por unidade.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="secao indice-modelos container" aria-labelledby="titulo-modelos">
+    <div>
+      <h2 class="secao-titulo" id="titulo-modelos">Abra um modelo com um clique</h2>
+      <p class="secao-sub">São <span data-n="exemplos"></span> modelos prontos. Cada link abre a calculadora com o modelo já resolvido.</p>
+    </div>
+    <ol class="indice" id="lista-indice"></ol>
+  </section>
+
+</main>
+
+<div id="rodape"></div>
+
+<script src="src/utilidades.js"></script>
+<script src="src/layout.js"></script>
+<script src="lib/plotly.min.js"></script>
+<script src="src/simplex.js"></script>
+<script src="src/dual.js"></script>
+<script src="src/inteira.js"></script>
+<script src="src/exemplos.js"></script>
+<script src="src/grafico.js"></script>
+<script src="src/inicio.js"></script>
+</body>
+</html>

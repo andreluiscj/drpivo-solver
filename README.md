@@ -1,60 +1,82 @@
-# Dr. Pivô
+# Dr. Pivô - Solver de Programação Linear
 
-Sistema web que resolve problemas de programação linear pelo Método Simplex na forma tabular (Big M), com solução inteira por Branch and Bound e por arredondamento, gráfico da região viável, problema dual e detecção de soluções ótimas múltiplas.
+## Descrição
 
-Projeto final de Pesquisa Operacional (UNIMONTES, Prof. Lenir Jr.), de André Luis Caldeira Jorge dos Santos e Leonardo Rodrigues Andrade Freitas. Histórico completo em [HISTORICO_DO_PROJETO.md](HISTORICO_DO_PROJETO.md).
+O Dr. Pivô é uma ferramenta web para resolver problemas de programação linear pelo Simplex tabular com Big M, mostrando cada quadro passo a passo. Também resolve o dual, encontra a solução inteira por Branch and Bound e por arredondamento e desenha o gráfico da região viável quando o problema tem duas variáveis.
 
-A versão 2.0 é em PHP 8.3 ou superior (cálculo e páginas) e HTML/CSS. O JavaScript só cuida de interações pequenas: trocar abas, navegar no passo a passo, ligar e desligar camadas do gráfico, zoom e atalhos. Todo o cálculo e o gráfico (SVG) são gerados no PHP. O sistema não usa banco de dados nem rede.
+## Funcionalidades
 
-## Como rodar
+- **Solução numérica**
+  - Simplex tabular com Big M, para restrições do tipo menor ou igual, maior ou igual e igual
+  - Passo a passo com a coluna que entra, a linha que sai, o pivô e uma frase explicando cada troca
+  - Detecção de problema inviável, ilimitado e de soluções ótimas múltiplas
+  - Problema dual, resolvido pelo Simplex dual, com os preços-sombra
+  - Solução inteira por Branch and Bound e por arredondamento
+  - De 2 a 6 variáveis e de 1 a 8 restrições
+- **Visualização gráfica**
+  - Gráfico animado da região viável para problemas com 2 variáveis, com retas, vértices, curva de nível e ótimo
+  - Zoom com a roda do mouse e arrastar para mover
+  - Download do gráfico como imagem PNG
+- **Interface**
+  - Três páginas: início, calculadora e como calculamos, esta com explicações e exemplos calculados na hora
+  - 7 modelos prontos para abrir com um clique
+  - Importar e baixar o modelo em JSON e exportar o modelo com a solução e os quadros para Excel
+  - Tema claro e escuro
 
-Requisitos: PHP 8.3+ (com `mbstring`) e Composer. Instalação no Windows:
+## Tecnologias Utilizadas
 
-```powershell
-winget install PHP.PHP.NTS.8.4
-```
+- JavaScript, sem módulos e sem build
+- HTML5
+- CSS3
+- Plotly.js, incluído em `lib/`
+- Funciona offline, direto do arquivo, sem servidor
 
-Na primeira vez, na pasta do projeto:
-
-```powershell
-composer install
-```
-
-Para abrir o sistema, dê dois cliques em `iniciar.bat` ou rode:
-
-```powershell
-php -S localhost:8000 -t public
-```
-
-e acesse http://localhost:8000.
-
-## Scripts
-
-| Comando | O que faz |
-|---|---|
-| `composer analyse` | PHPStan, nível 8 |
-| `composer lint` | PHP-CS-Fixer (PSR-12), só verifica |
-
-## Estrutura
+## Estrutura do Projeto
 
 ```
-public/              index.php (único ponto de entrada) e assets (CSS e JS)
-src/Core/            motor matemático, sem HTTP nem HTML
-  Model/             Problem, Tableau, SimplexResult, enums...
-  BigM, TableauBuilder, Simplex, Alternatives, BranchAndBound, Rounding, Dual, Geometry
-src/Http/            Router, Request, Response, controllers, CSRF
-src/Input/           leitura e validação do formulário (vírgula decimal, frações)
-src/View/            renderizador de templates, formatação de números, SvgChart
-templates/           layout, editor e uma página por aba
-examples/            os 7 problemas de exemplo em JSON
-data-controle/      entregas das Datas Controle (02: testes em vídeo e imagens do sistema)
-docs/entregas/       documentos das Datas Controle
+dr-pivo/
+├── index.html              página inicial
+├── calculadora.html        calculadora
+├── como-calculamos.html    explicação das etapas
+├── assets/                 ícone e marca do site
+│   ├── favicon.png
+│   ├── marca.svg
+│   └── marca-escuro.svg
+├── css/
+│   ├── estilo.css          visual comum às páginas
+│   ├── inicio.css          página inicial
+│   ├── calculadora.css     calculadora
+│   └── como-calculamos.css página de explicação
+├── fonts/
+│   └── montserrat-latin-var.woff2
+├── lib/
+│   └── plotly.min.js       biblioteca do gráfico
+├── src/
+│   ├── utilidades.js       funções usadas por várias páginas
+│   ├── layout.js           cabeçalho e rodapé
+│   ├── tema.js             tema claro e escuro
+│   ├── simplex.js          Simplex tabular com Big M
+│   ├── dual.js             problema dual e Simplex dual
+│   ├── inteira.js          Branch and Bound e arredondamento
+│   ├── exemplos.js         os 7 modelos prontos
+│   ├── grafico.js          região viável e gráfico animado
+│   ├── modelo-json.js      importar e baixar o modelo em JSON
+│   ├── excel.js            exportação para Excel
+│   ├── calculadora.js      formulário, abas e quadros
+│   ├── inicio.js           página inicial
+│   └── como-calculamos.js  tabelas da página de explicação
+├── examples/               modelos de exemplo em JSON
 ```
 
-## Exemplo de referência (radioterapia)
+## Como Usar
 
-Min Z = 0,4x1 + 0,5x2, sujeito a 0,3x1 + 0,1x2 ≤ 2,7; 0,5x1 + 0,5x2 = 6; 0,6x1 + 0,4x2 ≥ 6; x1, x2 ≥ 0.
+1. Clone o repositório com `git clone https://github.com/andreluiscj/dr-pivo.git`.
+2. Abra o arquivo `index.html` no navegador.
+3. Escolha um modelo pronto ou, em Novo modelo, informe o número de variáveis e de restrições.
+4. Preencha os coeficientes e escolha maximizar ou minimizar.
+5. Clique em Resolver e acompanhe os quadros, a solução e o gráfico.
 
-Resultado: x = (7,5; 4,5), Z* = 5,25. Inteira (7; 5), Z = 5,3. Arredondado (8; 5), inviável. Dual W* = 5,25. Caminho do Simplex: (0; 0), (9; 0), (8; 3), (7,5; 4,5).
+## Autores
 
-`legacy/dr-pivo.html` (v1.2) abre com dois cliques e fica como versão de reserva.
+- André Luis Caldeira Jorge dos Santos
+- Leonardo Rodrigues Andrade Freitas

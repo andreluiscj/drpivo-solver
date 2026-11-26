@@ -1,0 +1,24 @@
+/* Dr. Pivô: página de leitura. Só consome os tokens de estilo.css. */
+
+.cabeca-leitura { padding-top: var(--e7); padding-bottom: 0; }
+.cabeca-leitura .chamada { margin: var(--e4) 0 0; max-width: 46ch; font-size: var(--t1); color: var(--suave); }
+.leitura { padding-top: var(--e6); }
+
+.texto-leitura h3 { font-size: var(--t2); }
+.texto-leitura code { font: 0.85em var(--mono); background: var(--painel-2); border: 1px solid var(--borda); border-radius: 4px; padding: 0.05em 0.35em; }
+.texto-leitura sub { font-family: inherit; }
+
+/* Avisos e legendas dentro do texto usam a fonte de interface, não a de leitura */
+.texto-leitura .aviso, .texto-leitura .passo-frase, .texto-leitura .passos-barra, .texto-leitura .contador { font-family: var(--fonte); font-size: var(--t0); line-height: 1.55; }
+.texto-leitura .aviso { margin: var(--e5) 0; max-width: none; }
+.texto-leitura .passo-frase { margin: var(--e3) 0; padding: var(--e3) var(--e4); background: var(--painel-2); border: 1px solid var(--borda); border-radius: var(--raio); max-width: none; min-height: 3em; }
+.texto-leitura .passos { margin: var(--e5) 0; }
+.texto-leitura figure .rolagem { margin: 0; }
+.texto-leitura figure .formula { margin: 0; }
+.texto-leitura figure + figure { margin-top: var(--e4); }
+.texto-leitura .tabela, .texto-leitura .quadro-tabela { font-size: var(--t-1); }
+
+#grafico-wyndor { background: var(--grafico-fundo, var(--painel)); border: 1px solid var(--borda); border-radius: var(--raio); padding: var(--e2); min-height: 22rem; }
+.grafico-leitura figcaption .botao { margin-left: var(--e2); }
+
+@media (max-width: 960px) { .cabeca-leitura { padding-top: var(--e6); } }

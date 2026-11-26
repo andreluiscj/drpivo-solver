@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como calculamos | Dr. Pivô</title>
+<meta name="description" content="Como o Dr. Pivô resolve um problema de programação linear: forma padrão, quadro do Simplex, Big M, casos especiais, dual, solução inteira e gráfico, com as contas feitas na hora.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="stylesheet" href="css/estilo.css">
+<link rel="stylesheet" href="css/como-calculamos.css">
+<script src="src/tema.js"></script>
+</head>
+<body data-pagina="como">
+<div id="cabecalho"></div>
+
+<main id="principal">
+  <header class="container-leitura cabeca-leitura">
+    <h1>Como calculamos</h1>
+    <p class="chamada">Esta página é para quem viu o Simplex em aula e esqueceu os detalhes. Cada tabela e cada número abaixo sai do mesmo código que a calculadora usa, calculado quando a página abre.</p>
+  </header>
+
+  <div class="container">
+    <div class="leitura">
+      <nav class="sumario" aria-label="Nesta página">
+        <ul>
+          <li><a href="#s1">Do enunciado ao modelo</a></li>
+          <li><a href="#s2">Forma padrão</a></li>
+          <li><a href="#s3">Simplex em tabela</a></li>
+          <li><a href="#s4">Big M</a></li>
+          <li><a href="#s5">Casos especiais</a></li>
+          <li><a href="#s6">Dual</a></li>
+          <li><a href="#s7">Solução inteira</a></li>
+          <li><a href="#s8">Gráfico</a></li>
+          <li><a href="#s9">Limites e como conferimos</a></li>
+        </ul>
+      </nav>
+
+      <article class="texto-leitura">
+
+        <h2 id="s1">Do enunciado ao modelo</h2>
+        <p>Todo problema entra no Dr. Pivô como texto e precisa virar três coisas: variáveis, uma função objetivo e restrições. Usamos o exemplo Wyndor, que está no menu da calculadora. Uma empresa fabrica dois produtos, e a capacidade de três fábricas limita quanto dá para produzir de cada um.</p>
+        <p>As variáveis x<sub>1</sub> e x<sub>2</sub> são as quantidades dos dois produtos. A função objetivo é o lucro: cada unidade do primeiro produto rende <span data-n="wyndor.c1"></span> e cada uma do segundo rende <span data-n="wyndor.c2"></span>. Cada restrição diz quanto de uma fábrica o plano pode gastar. A primeira fábrica comporta até <span data-n="wyndor.b1"></span>, a segunda até <span data-n="wyndor.b2"></span> e a terceira até <span data-n="wyndor.b3"></span>. Por fim, nenhuma quantidade pode ser negativa.</p>
+        <div data-vivo="modelo-wyndor"></div>
+        <p>Escrito assim, o problema não tem mais história nenhuma. Só números e desigualdades, e é isso que o programa lê.</p>
+        <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> O programa resolve o modelo que você digitou, não o enunciado. Esquecer uma restrição costuma dar um problema ilimitado. Trocar ≤ por ≥ costuma dar um problema inviável. Nenhum dos dois erros aparece como erro de digitação, porque os números continuam válidos.</p>
+
+        <h2 id="s2">Forma padrão</h2>
+        <p>O Simplex só trabalha com igualdades. Para cada desigualdade criamos uma variável nova. Numa restrição ≤ somamos uma folga f, que é o quanto ainda sobra do recurso. Numa restrição ≥ subtraímos uma sobra, que também chamamos de f. Numa restrição ≥ ou numa igualdade ainda entra uma variável artificial a, que explicamos na seção do Big M.</p>
+        <div data-vivo="padrao-wyndor"></div>
+        <p>O Wyndor só tem restrições ≤, então só aparecem folgas. A dieta mistura as duas ideias, porque todas as suas restrições são ≥:</p>
+        <div data-vivo="padrao-dieta"></div>
+        <p>Há uma regra importante: o lado direito de cada linha precisa ser zero ou positivo. Se alguém digita uma restrição com lado direito negativo, o programa multiplica a linha inteira por −1 e inverte o sinal da desigualdade. Isso não muda o problema. Só garante que o ponto de partida do Simplex, onde todas as variáveis originais valem zero, seja um ponto aceitável.</p>
+        <div data-vivo="negativo"></div>
+        <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> Minimizar vira maximizar −Z por dentro. O quadro mostra a linha Z desse problema trocado, então o sinal dos coeficientes pode parecer ao contrário do que a sua aula mostrou. O Z que aparece no resultado já volta com o sinal certo.</p>
+
+        <h2 id="s3">Simplex em tabela</h2>
+        <p>O quadro do Simplex é uma tabela com uma linha por restrição e uma linha extra para Z. A coluna Base diz quais variáveis valem alguma coisa agora. Cada coluna seguinte é uma variável. A última, LD, é o lado direito: nas linhas de restrição é o valor da variável da base, e na linha Z é o valor atual de Z.</p>
+        <p>A cada passo o Simplex escolhe uma variável para entrar na base e outra para sair.</p>
+        <ul>
+          <li>Entra a coluna com o coeficiente mais negativo na linha Z. Um número negativo ali quer dizer que aumentar aquela variável ainda melhora Z.</li>
+          <li>Sai a linha com a menor razão entre o LD e o número da coluna que entra, olhando só números positivos. É o teste da razão: ele impede que a variável cresça além do que alguma restrição permite.</li>
+          <li>O número onde a coluna e a linha escolhidas se cruzam é o pivô. Dividimos a linha do pivô por ele e depois zeramos o resto da coluna, subtraindo múltiplos dessa linha das outras.</li>
+        </ul>
+        <p>Quando não sobra nenhum coeficiente negativo na linha Z, o quadro é ótimo. No Wyndor o Simplex faz <span data-n="wyndor.pivos"></span> iterações e passa por <span data-n="wyndor.quadros"></span> quadros. Use o botão para andar por eles. A coluna que entra fica em azul claro, a linha que sai em laranja claro e o pivô aparece com contorno.</p>
+        <div data-vivo="passos-wyndor"></div>
+        <p>O resultado final é Z = <span data-n="wyndor.z"></span> com x<sub>1</sub> = <span data-n="wyndor.x1"></span> e x<sub>2</sub> = <span data-n="wyndor.x2"></span>. Para empates, escolhemos a primeira coluna ou a primeira linha que aparece. Se o método passa de 50 iterações, trocamos para a regra de Bland, que pega a primeira coluna negativa e evita que o método fique andando em círculo.</p>
+        <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> O Simplex para em 200 iterações e avisa que chegou ao limite. Em nenhum dos problemas que sorteamos isso apareceu, mas não temos prova de que não possa acontecer em modelos maiores.</p>
+
+        <h2 id="s4">Big M</h2>
+        <p>Uma restrição ≤ já traz sua própria folga, que serve de ponto de partida do quadro. Uma restrição ≥ tem uma sobra com sinal negativo, e uma igualdade não tem variável nenhuma, então falta uma coluna para começar. A saída é criar uma variável artificial a só para essa linha.</p>
+        <p>Só que a artificial não faz parte do problema real. Se ela terminar valendo algo, a solução é falsa. Por isso colocamos nela um custo enorme na função objetivo: M. Na linha Z a coluna de a recebe M, e depois subtraímos M vezes a linha da restrição para a coluna ficar zerada, como o Simplex pede. O resultado são os números gigantes da linha Z que você vê abaixo.</p>
+        <div data-vivo="bigm-dieta"></div>
+        <p>No programa M vale <span data-n="M"></span>. É um número de verdade, não um símbolo. A conta fica simples, mas tem preço. Aceitamos coeficientes de até 1.000.000.000, e quando os números do modelo chegam perto de M a penalidade deixa de ser grande o bastante em comparação. Também tratamos como zero qualquer valor menor que 0,000000001, para apagar ruído de arredondamento.</p>
+        <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> Com coeficientes da ordem de M ou maiores, a resposta pode estar errada sem nenhum aviso. Não tratamos esse caso. Para os modelos de aula, com números pequenos, o M de <span data-n="M"></span> funcionou em todos os problemas que conferimos.</p>
+
+        <h2 id="s5">Casos especiais</h2>
+        <p>Nem todo problema termina num ótimo único. Cada caso abaixo usa um modelo pronto da calculadora, e o quadro mostrado é o último que o Simplex produziu.</p>
+
+        <h3>Inviável</h3>
+        <p>Não existe ponto que respeite todas as restrições. O sinal no quadro é uma variável artificial que continua na base, com valor positivo, quando não há mais coeficiente negativo na linha Z. O modelo pronto passa por <span data-n="inviavel.quadros"></span> quadros.</p>
+        <div data-vivo="caso-inviavel"></div>
+
+        <h3>Ilimitado</h3>
+        <p>Z pode crescer sem parar. No quadro, uma coluna quer entrar, mas nenhuma linha tem número positivo nela, então o teste da razão não tem resposta.</p>
+        <div data-vivo="caso-ilimitado"></div>
+
+        <h3>Soluções múltiplas</h3>
+        <p>Dois vértices diferentes dão o mesmo Z. No quadro ótimo aparece um zero na linha Z embaixo de uma variável que está fora da base. Se ela entrasse, Z não mudaria, mas a solução sim. Aqui Z = <span data-n="multiplas.z"></span> em <span data-n="multiplas.x"></span> e também em <span data-n="multiplas.alt"></span>. O programa testa cada variável fora da base com zero na linha Z para achar os outros vértices.</p>
+        <div data-vivo="caso-multiplas"></div>
+
+        <h3>Degeneração</h3>
+        <p>Uma variável da base vale zero. Acontece quando três retas se cruzam no mesmo ponto, ou quando o teste da razão empata. Este caso não é um modelo pronto do menu. É um modelo pequeno que só existe nesta página: maximizar x<sub>1</sub> + x<sub>2</sub> com x<sub>1</sub> ≤ 2, x<sub>2</sub> ≤ 2 e x<sub>1</sub> + x<sub>2</sub> ≤ 4. O ótimo dá Z = <span data-n="degenerado.z"></span>, e uma folga fica na base valendo zero.</p>
+        <div data-vivo="caso-degenerado"></div>
+        <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> Com razão zero o pivô troca de variável sem mudar Z, e em teoria o método poderia repetir quadros para sempre. A regra de Bland depois de 50 iterações e o limite de 200 existem por isso. Não encontramos um ciclo real nos problemas que conferimos.</p>
+
+        <h2 id="s6">Dual</h2>
+        <p>Todo problema de programação linear tem um problema gêmeo. Cada restrição do original vira uma variável y, e cada variável do original vira uma restrição. O dual do Wyndor dá W = <span data-n="wyndor.dualz"></span>, que é igual ao Z do original.</p>
+        <div data-vivo="dual-wyndor"></div>
+        <p>O que mais nos interessa no dual são os preços-sombra. O valor de y<sub>i</sub> diz quanto Z melhora se o lado direito da restrição i aumentar em 1. No Wyndor, a segunda restrição vale <span data-n="wyndor.preco2"></span> por unidade. Para não confiar só na teoria, a tabela abaixo resolve o Wyndor de novo, uma vez para cada restrição, com o lado direito aumentado em 1.</p>
+        <div data-vivo="precos-wyndor"></div>
+        <p>Para resolver o dual usamos dois caminhos. Quando o quadro do dual começa com lado direito negativo e a linha Z já está sem negativos, usamos o Simplex dual: sai a linha com o lado direito mais negativo e entra a coluna de menor |Z / a| entre os números negativos da linha. Nos outros casos, resolvemos o dual com o Simplex comum, com Big M se for preciso. A tabela mostra qual caminho cada modelo pronto tomou.</p>
+        <div data-vivo="dual-metodos"></div>
+        <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> O preço-sombra só vale para aumentos pequenos, enquanto a base do ótimo não muda. A tabela confere um aumento de 1 por vez e não calcula até onde o preço continua valendo. Também só faz sentido como "quanto um recurso a mais rende" em restrições do tipo ≤ de um problema de maximização.</p>
+
+        <h2 id="s7">Solução inteira</h2>
+        <p>Muitos problemas só fazem sentido com números inteiros, porque ninguém fabrica 2,25 máquinas. O Simplex comum devolve o ótimo contínuo. Para o modelo Inteira, ele dá <span data-n="inteira.cont"></span> com Z = <span data-n="inteira.contz"></span>.</p>
+        <p>A saída mais curta é arredondar. Fazemos isso: calculamos o ponto mais próximo, <span data-n="inteira.arred"></span>, e todas as combinações de piso e teto de cada coordenada. O problema é que o ponto arredondado pode sair da região viável, e mesmo quando fica dentro ele nem sempre é o melhor ponto inteiro. A coluna Viável mostra quais combinações servem.</p>
+        <div data-vivo="inteira-arredondamento"></div>
+        <p>Para achar o ótimo inteiro de verdade usamos Branch and Bound. Pegamos a variável mais fracionária no ótimo do nó e criamos dois problemas novos: um com x ≤ piso e outro com x ≥ piso + 1. Resolvemos cada um pelo Simplex. Se o resultado já é inteiro, guardamos como melhor até agora. Se o Z relaxado de um nó não supera o melhor inteiro, podamos esse nó e tudo o que sairia dele. Sempre abrimos o nó aberto com o melhor Z relaxado. Neste modelo a árvore tem <span data-n="inteira.nos"></span> nós e chega a Z = <span data-n="inteira.intz"></span> em <span data-n="inteira.int"></span>.</p>
+        <div data-vivo="inteira-arvore"></div>
+        <p>Antes de ramificar, há uma checagem barata: numa igualdade com coeficientes inteiros, se o máximo divisor comum dos coeficientes não divide o lado direito, não existe solução inteira.</p>
+        <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> A busca para em 3.000 nós ou 2 segundos, o que vier primeiro, e a calculadora marca "Busca incompleta". Nesse caso o melhor ponto encontrado pode não ser o ótimo. Na conferência do Branch and Bound deixamos de fora os problemas em que a busca foi cortada, então esse caso fica sem conferência.</p>
+
+        <h2 id="s8">Gráfico</h2>
+        <p>Com duas variáveis dá para ver o problema. Cada restrição é uma reta, e a região viável é a parte do plano que respeita todas. Para achar os vértices, cruzamos todas as retas duas a duas, incluindo os eixos x<sub>1</sub> = 0 e x<sub>2</sub> = 0, e guardamos só os pontos que respeitam todas as restrições. São <span data-n="wyndor.vertices"></span> vértices no Wyndor.</p>
+        <div data-vivo="grafico-wyndor"></div>
+        <p>A linha tracejada é uma curva de nível de Z: todos os pontos que dão o mesmo valor. Ela corre pelo gráfico, do pior valor até o melhor, e para no último vértice que ainda toca a região. Esse vértice é o ótimo. A região é pintada do tom claro ao escuro: quanto maior o Z, mais escuro, tanto na maximização quanto na minimização. O ótimo sempre cai num vértice porque Z é linear: a curva de nível só deixa a região por um canto, ou por um lado inteiro quando é paralela a uma restrição, como no caso das soluções múltiplas. A tabela confere vértice por vértice.</p>
+        <div data-vivo="vertices-wyndor"></div>
+        <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> O gráfico só existe para 2 variáveis. O quadro mostra os vértices com uma folga de 35%, e o que passa disso sai do quadro: numa região ilimitada, como a da dieta, a cor vai até a borda e a linha pontilhada marca onde o quadro corta a região. Dá para arrastar e dar zoom, e o gradiente é refeito para o trecho visível.</p>
+
+        <h2 id="s9">Limites e como conferimos</h2>
+        <p>A calculadora aceita de 2 a 6 variáveis e de 1 a 8 restrições. Os números digitados podem ter vírgula, ponto ou fração, com valor absoluto de até 1.000.000.000. Nada sai do navegador: as contas rodam na sua máquina e a página não guarda os modelos em lugar nenhum. Os limites internos são os que já aparecem acima: M de <span data-n="M"></span>, 200 iterações no Simplex, 3.000 nós ou 2 segundos no Branch and Bound.</p>
+        <p>Durante o desenvolvimento conferimos as contas comparando o resultado com outras fontes, sempre em problemas pequenos:</p>
+        <ul>
+          <li>Os <span data-n="exemplos"></span> modelos prontos foram comparados com um solver de referência: situação, Z, Z do dual e Z inteiro.</li>
+          <li>Problemas sorteados de 2, 3 e 4 variáveis foram comparados com a enumeração de todos os vértices, tanto no Simplex quanto no dual.</li>
+          <li>A detecção de problema ilimitado foi comparada com o mesmo problema fechado por uma caixa grande.</li>
+          <li>O Branch and Bound foi comparado com a busca em todos os pontos inteiros de problemas pequenos, com variáveis de 0 a 7.</li>
+        </ul>
+        <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> Essas conferências só valem para o que foi sorteado: coeficientes pequenos e inteiros e poucas restrições. Não temos conferência para coeficientes perto de M. Um resultado que bate nesses casos não garante que o programa esteja certo em todo problema.</p>
+
+      </article>
+    </div>
+  </div>
+</main>
+
+<div id="rodape"></div>
+
+<script src="src/utilidades.js"></script>
+<script src="src/layout.js"></script>
+<script src="lib/plotly.min.js"></script>
+<script src="src/simplex.js"></script>
+<script src="src/dual.js"></script>
+<script src="src/inteira.js"></script>
+<script src="src/exemplos.js"></script>
+<script src="src/grafico.js"></script>
+<script src="src/como-calculamos.js"></script>
+</body>
+</html>
