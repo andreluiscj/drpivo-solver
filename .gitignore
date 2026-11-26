@@ -26,3 +26,11 @@ legacy/testes/fails.json
 graphify-out/
 testes/
 data-controle/
+
+# Arquivos e configurações locais
+.claude/
+.impeccable/
+.vscode/
+graphify-out/
+testes/
+data-controle/
