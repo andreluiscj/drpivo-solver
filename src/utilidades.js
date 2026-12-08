@@ -4,9 +4,31 @@
 
 const SIMBOLOS = { '<=': '≤', '>=': '≥', '=': '=' };
 
+// troca só a exibição; os cálculos continuam em decimal
+let mostrarFracao = false;
+
+// fração por frações contínuas, com denominador até 10.000; null se não houver uma exata
+function comoFracao(valor) {
+    const alvo = Math.abs(valor);
+    let [n0, n1, d0, d1, resto] = [0, 1, 1, 0, alvo];
+    for (let i = 0; i < 20; i++) {
+        const a = Math.floor(resto);
+        [n0, n1] = [n1, a * n1 + n0];
+        [d0, d1] = [d1, a * d1 + d0];
+        if (d1 > 10000) return null;
+        if (Math.abs(alvo - n1 / d1) <= 1e-9 * Math.max(1, alvo)) {
+            return d1 === 1 ? null : `${valor < 0 ? '-' : ''}${n1.toLocaleString('pt-BR')}/${d1}`;
+        }
+        resto = 1 / (resto - a);
+    }
+    return null;
+}
+
 // número no formato brasileiro
 function formatarNumero(valor) {
     if (valor === null || valor === undefined) return '-';
+    const fracao = mostrarFracao && comoFracao(Number(valor));
+    if (fracao) return fracao;
     const arredondado = Math.round(Number(valor) * 1e4) / 1e4;
     // sem -0
     return (arredondado === 0 ? 0 : arredondado).toLocaleString('pt-BR', { maximumFractionDigits: 4 });
@@ -131,7 +153,7 @@ function textoLinhaZ(q, nomes, j) {
     const valor = q.tabela[0][j];
     if (Math.abs(k) < 1e-4) return formatarNumero(valor);
     const modulo = formatarNumero(Math.abs(k));
-    const termoM = `${k < 0 ? '−' : ''}${modulo === '1' ? '' : modulo}M`;
+    const termoM = `${k < 0 ? '−' : ''}${modulo === '1' ? '' : (modulo.includes('/') ? `(${modulo})` : modulo)}M`;
     const resto = formatarNumero(valor - k * M_GRANDE);
     if (resto === '0') return termoM;
     return `${termoM} ${resto.startsWith('-') ? '−' : '+'} ${resto.replace('-', '')}`;

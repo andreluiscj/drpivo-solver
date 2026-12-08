@@ -774,7 +774,21 @@ document.addEventListener('DOMContentLoaded', () => {
         // permite escolher o mesmo arquivo de novo
         evento.target.value = '';
     });
-    document.getElementById('exportar-excel').addEventListener('click', exportarExcelAtual);
+    document.getElementById('exportar-excel').addEventListener('click', () => {
+        // a planilha sai sempre em decimal
+        const escolha = mostrarFracao;
+        mostrarFracao = false;
+        try { exportarExcelAtual(); } finally { mostrarFracao = escolha; }
+    });
+    document.getElementById('troca-fracao').addEventListener('change', evento => {
+        mostrarFracao = evento.target.checked;
+        if (!resultado) return;
+        const passo = passoAtual;
+        document.getElementById('modelo-texto').textContent = textoModelo(resultado.problema);
+        desenharAbas();
+        mostrarPasso(passo);
+        selecionarAba(abaAtual, false);
+    });
     document.getElementById('aba-grafico').addEventListener('click', evento => {
         if (!evento.target.closest('#baixar-imagem')) return;
         baixarImagemGrafico(document.getElementById('grafico')).catch(() => {

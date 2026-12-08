@@ -53,3 +53,11 @@ form#modelo[hidden] { display: none; }
 /* ---------- Etiquetas e selos com respiro de pelo menos 8px em volta do texto */
 .chip, .selo { padding: var(--e2) var(--e3); line-height: 1.2; }
 .segmento span { padding: var(--e2) var(--e4); }
+
+/* ---------- Troca entre decimal e fração: texto e chave, sem cartão */
+.troca-numeros { display: flex; align-items: center; justify-content: center; gap: var(--e3); padding: var(--e2) 0; cursor: pointer; font-size: var(--t0); }
+.troca-numeros input { appearance: none; position: relative; width: 2.75rem; height: 1.5rem; margin: 0; border-radius: var(--pilula); border: 1px solid var(--campo); background: var(--painel-2); cursor: pointer; }
+.troca-numeros input::before { content: ""; position: absolute; top: 2px; left: 2px; width: calc(1.5rem - 6px); height: calc(1.5rem - 6px); border-radius: 50%; background: var(--suave); transition: transform var(--dur-2) var(--ease); }
+.troca-numeros input:checked { background: var(--acento-cheio); border-color: var(--acento-cheio); }
+.troca-numeros input:checked::before { transform: translateX(1.25rem); background: var(--acento-cheio-texto); }
+@media (prefers-reduced-motion: reduce) { .troca-numeros input::before { transition: none; } }
