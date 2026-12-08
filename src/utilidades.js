@@ -123,6 +123,20 @@ function textoModelo(problema) {
     return texto;
 }
 
+// valor da linha Z escrito como kM + c, por exemplo "M − 1,1"
+function textoLinhaZ(q, nomes, j) {
+    // k sai da base: cada artificial básica pesa −M, e a coluna de uma artificial soma M
+    const k = q.base.reduce((soma, coluna, i) => (ehArtificial(nomes[coluna]) ? soma - q.tabela[i + 1][j] : soma),
+        j < nomes.length && ehArtificial(nomes[j]) ? 1 : 0);
+    const valor = q.tabela[0][j];
+    if (Math.abs(k) < 1e-4) return formatarNumero(valor);
+    const modulo = formatarNumero(Math.abs(k));
+    const termoM = `${k < 0 ? '−' : ''}${modulo === '1' ? '' : modulo}M`;
+    const resto = formatarNumero(valor - k * M_GRANDE);
+    if (resto === '0') return termoM;
+    return `${termoM} ${resto.startsWith('-') ? '−' : '+'} ${resto.replace('-', '')}`;
+}
+
 // quadro do Simplex com pivô, variável que entra e que sai destacados
 function htmlQuadro(q, nomes) {
     const entra = q.colunaPivo;
@@ -136,7 +150,7 @@ function htmlQuadro(q, nomes) {
         linha.forEach((valor, j) => {
             const pivo = i === sai && j === entra;
             const classe = pivo ? 'pivo' : (j === entra ? 'entra' : '');
-            html += `<td class="${classe}">${formatarNumero(valor)}</td>`;
+            html += `<td class="${classe}">${i === 0 ? textoLinhaZ(q, nomes, j) : formatarNumero(valor)}</td>`;
         });
         if (temRazoes) html += `<td>${i === 0 || q.razoes[i - 1] === null ? '-' : formatarNumero(q.razoes[i - 1])}</td>`;
         html += '</tr>';
@@ -168,7 +182,7 @@ function fraseSimplex(q, i, info) {
     }
 
     const entra = `${sub(nomes[q.colunaPivo])}`;
-    const coeficiente = formatarNumero(q.tabela[0][q.colunaPivo]);
+    const coeficiente = textoLinhaZ(q, nomes, q.colunaPivo);
     const motivoEntra = i > 50
         ? `é o primeiro coeficiente negativo da linha Z (${coeficiente}), regra de Bland para evitar ciclos`
         : `tem o coeficiente mais negativo na linha Z (${coeficiente})`;

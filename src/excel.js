@@ -59,7 +59,12 @@ function conteudoPlanilhas(estado) {
         passos.push([cab(q.titulo)]);
         passos.push([cab('Base'), ...primal.nomes.map(cab), cab('LD'), ...(q.razoes ? [cab('Razão')] : [])]);
         q.tabela.forEach((linha, k) => {
-            passos.push([k === 0 ? 'Z' : primal.nomes[q.base[k - 1]], ...linha, ...(q.razoes ? [k === 0 || q.razoes[k - 1] === null ? '' : q.razoes[k - 1]] : [])]);
+            // na linha Z, o que envolve M vai como texto; o resto continua número
+            const celulas = k > 0 ? linha : linha.map((v, j) => {
+                const texto = textoLinhaZ(q, primal.nomes, j);
+                return texto.includes('M') ? texto : v;
+            });
+            passos.push([k === 0 ? 'Z' : primal.nomes[q.base[k - 1]], ...celulas, ...(q.razoes ? [k === 0 || q.razoes[k - 1] === null ? '' : q.razoes[k - 1]] : [])]);
         });
         passos.push(['O que aconteceu', semTags(fraseSimplex(q, i, info))], []);
     });

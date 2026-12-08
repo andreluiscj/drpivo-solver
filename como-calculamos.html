@@ -68,9 +68,9 @@
 
         <h2 id="s4">Big M</h2>
         <p>Uma restrição ≤ já traz sua própria folga, que serve de ponto de partida do quadro. Uma restrição ≥ tem uma sobra com sinal negativo, e uma igualdade não tem variável nenhuma, então falta uma coluna para começar. A saída é criar uma variável artificial a só para essa linha.</p>
-        <p>Só que a artificial não faz parte do problema real. Se ela terminar valendo algo, a solução é falsa. Por isso colocamos nela um custo enorme na função objetivo: M. Na linha Z a coluna de a recebe M, e depois subtraímos M vezes a linha da restrição para a coluna ficar zerada, como o Simplex pede. O resultado são os números gigantes da linha Z que você vê abaixo.</p>
+        <p>Só que a artificial não faz parte do problema real. Se ela terminar valendo algo, a solução é falsa. Por isso colocamos nela um custo enorme na função objetivo: M. Na linha Z a coluna de a recebe M, e depois subtraímos M vezes a linha da restrição para a coluna ficar zerada, como o Simplex pede. Por isso a linha Z abaixo traz valores escritos em função de M.</p>
         <div data-vivo="bigm-dieta"></div>
-        <p>No programa M vale <span data-n="M"></span>. É um número de verdade, não um símbolo. A conta fica simples, mas tem preço. Aceitamos coeficientes de até 1.000.000.000, e quando os números do modelo chegam perto de M a penalidade deixa de ser grande o bastante em comparação. Também tratamos como zero qualquer valor menor que 0,000000001, para apagar ruído de arredondamento.</p>
+        <p>No programa M vale <span data-n="M"></span>. Os quadros mostram a letra M, como em aula, mas na conta ele é um número de verdade. A conta fica simples, mas tem preço. Aceitamos coeficientes de até 1.000.000.000, e quando os números do modelo chegam perto de M a penalidade deixa de ser grande o bastante em comparação. Também tratamos como zero qualquer valor menor que 0,000000001, para apagar ruído de arredondamento.</p>
         <p class="aviso atencao"><strong>Onde isso pode dar errado.</strong> Com coeficientes da ordem de M ou maiores, a resposta pode estar errada sem nenhum aviso. Não tratamos esse caso. Para os modelos de aula, com números pequenos, o M de <span data-n="M"></span> funcionou em todos os problemas que conferimos.</p>
 
         <h2 id="s5">Casos especiais</h2>
